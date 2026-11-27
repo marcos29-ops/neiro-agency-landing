@@ -105,6 +105,7 @@
   function t() { return STRINGS[lang]; }
 
   var picked = {};
+  var linkedId = null; // guía única que llegó por ?g=
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   function el(tag, attrs, children) {
@@ -226,7 +227,8 @@
 
     if (count > 0) {
       form.hidden = false; empty.hidden = true;
-      document.getElementById('picked-title').textContent = t().pickedTitle(count);
+      var linked = count === 1 && picked[linkedId] ? GUIAS.filter(function (g) { return g.id === linkedId; })[0] : null;
+      document.getElementById('picked-title').textContent = linked ? (lang === 'en' ? linked.titleEn : linked.title) : t().pickedTitle(count);
       document.getElementById('submit-guias').textContent = t().downloadLabel(count);
     } else {
       form.hidden = true; empty.hidden = false;
@@ -405,8 +407,6 @@
     postJSON(WEBHOOKS.recursos, {
       nombre: nombre,
       correo: correo,
-      pais: document.getElementById('guia-pais').value,
-      rol: document.getElementById('guia-rol').value,
       empresa: empresaSel.value,
       guias: guias,
       idioma: lang,
@@ -652,6 +652,26 @@
     }
     if (document.readyState === 'complete') { cargar(); } else { window.addEventListener('load', cargar); }
   })();
+
+  // Enlace directo: recursos.html?g=c21 (o ?g=c21,c36) abre con esas guías marcadas y baja al formulario.
+  // Del parámetro solo se usan los ids que existen en GUIAS; su texto nunca se escribe en la página.
+  var guiasForm = document.getElementById('guias-form');
+  var linkParam = guiasForm && window.URLSearchParams ? new URLSearchParams(window.location.search).get('g') : null;
+  if (linkParam) {
+    var wanted = linkParam.toLowerCase().split(',').map(function (s) { return s.trim(); });
+    var found = GUIAS.filter(function (g) { return wanted.indexOf(g.id) !== -1; });
+    found.forEach(function (g) { picked[g.id] = true; });
+    if (found.length === 1) { linkedId = found[0].id; }
+    if (found.length) {
+      var goToForm = function () {
+        var header = document.getElementById('site-header');
+        var top = 0; // con offsetTop la animación de entrada del formulario no altera la medida
+        for (var n = guiasForm; n; n = n.offsetParent) { top += n.offsetTop; }
+        window.scrollTo({ top: top - (header ? header.offsetHeight : 0) - 16, behavior: 'instant' });
+      };
+      if (document.readyState === 'complete') { goToForm(); } else { window.addEventListener('load', goToForm); }
+    }
+  }
 
   renderGuias();
 })();

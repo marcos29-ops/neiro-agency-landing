@@ -53,18 +53,19 @@
     { id: 'n03', tag: 'negocio', title: 'Tu propio MCP, conectado a tu negocio', titleEn: 'Your own MCP, connected to your business', desc: 'La ruta técnica para que Claude trabaje con tus sistemas, con permisos mínimos.', descEn: 'The technical route for Claude to work with your systems, with minimal permissions.' },
     { id: 'n04', tag: 'negocio', title: 'Video con IA: Higgsfield y similares', titleEn: 'AI video: Higgsfield and similar tools', desc: 'Video para anuncios y demos con Higgsfield, Runway o Kling, sin equipo.', descEn: 'Video for ads and demos with Higgsfield, Runway or Kling, no crew needed.' },
     { id: 'n05', tag: 'negocio', title: 'Small Business: instalación y uso seguro', titleEn: 'Small Business: installation and safe use', desc: 'Cómo instalarlo, qué cubre y cómo usarlo de forma segura.', descEn: 'How to install it, what it covers and how to use it safely.' },
+    { id: 'n06', tag: 'negocio', title: 'Enterate antes que tu cliente: monitor de caídas', titleEn: 'Find out before your customer does: uptime monitor', desc: 'Un monitor gratuito que te avisa por correo si tu página, tienda, automatizaciones o servidor dejan de responder.', descEn: 'A free monitor that emails you when your website, store, automations or server stop responding.' }
   ];
 
   var STRINGS = {
     es: {
-      pickToSelect: 'Tocá para seleccionar',
-      selected: 'Seleccionada',
+      pickToSelect: 'Quiero recibirla →',
+      selected: 'Seleccionada ✓',
       pickedTitle: function (n) { return n === 1 ? '1 guía seleccionada' : n + ' guías seleccionadas'; },
       downloadLabel: function (n) { return n === 1 ? 'Descargar 1 guía' : 'Descargar ' + n + ' guías'; },
       nameRequired: 'Ingresá tu nombre.',
       emailRequired: 'Ingresá tu correo.',
       emailInvalid: 'Ese correo no parece válido.',
-      companyRequired: 'Elige una opción.',
+      companyRequired: 'Elegí una opción.',
       phoneRequired: 'Ingresá tu número de teléfono.',
       phoneInvalid: function (code, expected, got) { return 'Para ' + code + ' se esperan ' + expected + ' (tenés ' + got + ').'; },
       digitsWord: function (a, b) { return a === b ? a + ' dígitos' : 'entre ' + a + ' y ' + b + ' dígitos'; },
@@ -74,13 +75,13 @@
       guiasOkTitle: 'Listo, revisá tu correo.',
       guiasOkText: 'Te enviaremos a tu correo las guías que elegiste. Si no lo ves en la bandeja principal, revisá la carpeta de spam.',
       contactOkTitle: 'Mensaje recibido',
-      contactOkText: 'Gracias. Te contacto pronto para coordinar la llamada.',
+      contactOkText: 'Gracias. Te contactamos pronto para coordinar la llamada.',
       errorTitle: 'Ha ocurrido un problema',
       errorText: 'En breve lo solucionaremos.'
     },
     en: {
-      pickToSelect: 'Tap to select',
-      selected: 'Selected',
+      pickToSelect: 'Send it to me →',
+      selected: 'Selected ✓',
       pickedTitle: function (n) { return n === 1 ? '1 guide selected' : n + ' guides selected'; },
       downloadLabel: function (n) { return n === 1 ? 'Download 1 guide' : 'Download ' + n + ' guides'; },
       nameRequired: 'Enter your name.',
@@ -96,7 +97,7 @@
       guiasOkTitle: 'Done, check your email.',
       guiasOkText: "We'll send the guides you picked to your email. If you don't see it in your main inbox, check your spam folder.",
       contactOkTitle: 'Message received',
-      contactOkText: "Thanks. I'll be in touch soon to schedule the call.",
+      contactOkText: "Thanks. We'll be in touch soon to schedule the call.",
       errorTitle: 'A problem occurred',
       errorText: "We'll fix it shortly."
     }
@@ -172,7 +173,7 @@
     c21: ['search', 'wiggle'], c22: ['lock', 'pulse'], c23: ['fileplus', 'bob'], c24: ['bars', 'pulse'], c25: ['clock', 'pulse'],
     c26: ['shield', 'pulse'], c27: ['play', 'pulse'], c28: ['window', 'float'], c29: ['scan', 'pulse'], c30: ['users', 'float'], c31: ['sliders', 'wiggle'], c32: ['window', 'bob'],
     c33: ['layers', 'float'], c34: ['globe', 'bob'], c35: ['bars', 'wiggle'], c36: ['phone', 'pulse'],
-    n01: ['video', 'pulse'], n02: ['user', 'float'], n03: ['plug', 'bob'], n04: ['sparkles', 'spin'], n05: ['shield', 'pulse']
+    n01: ['video', 'pulse'], n02: ['user', 'float'], n03: ['plug', 'bob'], n04: ['sparkles', 'spin'], n05: ['shield', 'pulse'], n06: ['clock', 'pulse']
   };
 
   function guiaIcon(id, on) {
@@ -189,37 +190,55 @@
     var title = lang === 'en' ? g.titleEn : g.title;
     var desc = lang === 'en' ? g.descEn : g.desc;
     var card = el('div', {
-      class: 'reveal lift is-in',
-      style: 'scroll-snap-align:start;flex:0 0 300px;background:#ffffff;border:1.5px solid ' + (on ? ACCENT : '#E8EAEF') + ';border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:14px;cursor:pointer;',
+      class: 'reveal lift is-in guide-card',
+      style: 'scroll-snap-align:start;flex:0 0 300px;background:#ffffff;border:2px solid ' + (on ? ACCENT : '#E8EAEF') + ';border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;',
       onClick: function () {
-        if (picked[g.id]) { delete picked[g.id]; } else { picked[g.id] = true; }
+        var first = !Object.keys(picked).length; // solo la primera selección baja al formulario
+        var adding = !picked[g.id];
+        if (adding) { picked[g.id] = true; } else { delete picked[g.id]; }
         renderGuias();
+        if (adding && first) { scrollToEl(document.getElementById('guias-form')); }
       }
     });
 
     var dot = el('div', {
-      style: 'width:24px;height:24px;border-radius:50%;border:1.5px solid ' + (on ? ACCENT : '#DDE0E7') + ';background:' + (on ? ACCENT : '#ffffff') + ';display:flex;align-items:center;justify-content:center;'
-    }, [svgCheck('#ffffff')]);
+      style: 'width:24px;height:24px;border-radius:50%;border:1.5px solid ' + (on ? '#ffffff' : 'rgba(255,255,255,.55)') + ';background:' + (on ? '#ffffff' : 'transparent') + ';display:flex;align-items:center;justify-content:center;'
+    }, [svgCheck(on ? '#1A4DFF' : 'transparent')]);
 
-    card.appendChild(el('div', { style: 'display:flex;justify-content:space-between;align-items:center;' }, [guiaIcon(g.id, on), dot]));
-    card.appendChild(el('h3', { style: 'font-size:18px;line-height:1.32;font-weight:700;color:#12131A;' }, [title]));
-    card.appendChild(el('p', { style: 'font-size:14.5px;line-height:1.62;color:#5A5F6E;flex-grow:1;' }, [desc]));
-    card.appendChild(el('span', {
-      style: 'font-size:13.5px;font-weight:500;color:' + (on ? ACCENT : '#8C91A0') + ';'
-    }, [on ? t().selected : t().pickToSelect]));
+    // Encabezado azul con el título; la descripción va abajo.
+    card.appendChild(el('div', { style: 'background:linear-gradient(135deg,#1A4DFF 0%,#3D7BFF 100%);padding:22px 24px;display:flex;flex-direction:column;gap:16px;min-height:178px;' }, [
+      el('div', { style: 'display:flex;justify-content:space-between;align-items:center;' }, [guiaIcon(g.id, on), dot]),
+      el('h3', { style: 'font-size:18px;line-height:1.3;font-weight:700;color:#ffffff;' }, [title])
+    ]));
+    card.appendChild(el('div', { style: 'padding:20px 24px 22px;display:flex;flex-direction:column;gap:16px;flex:1;' }, [
+      el('p', { style: 'font-size:14.5px;line-height:1.62;color:#5A5F6E;flex-grow:1;' }, [desc]),
+      el('span', { style: 'font-size:14.5px;font-weight:600;color:' + ACCENT + ';' }, [on ? t().selected : t().pickToSelect])
+    ]));
 
     return card;
+  }
+
+  function scrollToEl(node) {
+    var header = document.getElementById('site-header');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var top = node.getBoundingClientRect().top + window.pageYOffset - (header ? header.offsetHeight : 0) - 16;
+    window.scrollTo({ top: top, behavior: reduce ? 'instant' : 'smooth' });
   }
 
   function renderGuias() {
     var railNegocio = document.getElementById('rail-guias-negocio');
     var railClaude = document.getElementById('rail-guias-claude');
     if (!railNegocio || !railClaude) { return; }
+    var leftNegocio = railNegocio.scrollLeft;
+    var leftClaude = railClaude.scrollLeft;
     railNegocio.innerHTML = '';
     railClaude.innerHTML = '';
     // Las guías nuevas se agregan al final de GUIAS y se muestran primero (a la izquierda) en cada fila.
     GUIAS.filter(function (g) { return g.tag === 'negocio'; }).reverse().forEach(function (g) { railNegocio.appendChild(renderGuiaCard(g)); });
     GUIAS.filter(function (g) { return g.tag === 'claude'; }).reverse().forEach(function (g) { railClaude.appendChild(renderGuiaCard(g)); });
+
+    railNegocio.scrollLeft = leftNegocio;
+    railClaude.scrollLeft = leftClaude;
 
     var count = Object.keys(picked).length;
     var form = document.getElementById('guias-form');
@@ -425,6 +444,9 @@
     });
   }); }
 
+  var addMore = document.getElementById('add-more');
+  if (addMore) { addMore.addEventListener('click', function () { scrollToEl(document.getElementById('guias')); }); }
+
   document.querySelectorAll('[data-rail-left]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var rail = document.getElementById(btn.getAttribute('data-rail-left'));
@@ -621,7 +643,7 @@
   })();
 
 
-  // Chat de la web (Chatwoot en servidor propio): burbuja a la izquierda; el botón "Pruébalo aquí" lo abre.
+  // Chat de la web (Chatwoot en servidor propio): burbuja a la izquierda; el botón "Probalo acá" lo abre.
   (function () {
     var BASE_URL = 'https://chatwoot.neiro.agency';
     var abrirAlCargar = false;

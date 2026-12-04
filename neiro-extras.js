@@ -79,7 +79,7 @@
       set('#calc-l-with', en ? 'WITH THE AGENT' : 'CON EL AGENTE');
       set('#calc-l-save', en ? 'YOU SAVE' : 'TE AHORRAS');
       set('#calc-s-now', en ? hrs + ' h per week × 4 weeks, each month' : hrs + ' h por semana × 4 semanas, cada mes');
-      set('#calc-s-with', en ? 'what you would still do yourself' : 'lo que seguirías haciendo tú');
+      set('#calc-s-with', en ? 'what you would still do yourself' : 'lo que seguirías haciendo vos');
       set('#calc-s-save', en ? now + ' h − ' + withAgent + ' h, each month' : now + ' h − ' + withAgent + ' h, cada mes');
       set('#calc-m-pre', en ? 'Those ' + saved + ' h are worth' : 'Esas ' + saved + ' h valen');
       set('#calc-m-mo', en ? 'per month' : 'al mes'); set('#calc-m-yr', en ? 'per year' : 'al año');

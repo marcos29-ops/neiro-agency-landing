@@ -114,6 +114,7 @@
 <link rel="stylesheet" href="neiro-theme.css?v=20261111">
 <link rel="preconnect" href="https://chatwoot.neiro.agency" crossorigin>
 <link rel="preload" as="script" href="https://chatwoot.neiro.agency/packs/js/sdk.js">
+<link rel="stylesheet" href="ajustes.css">
 </head>
 <body>
 
@@ -139,13 +140,23 @@
 
     <div class="reveal" style="display: flex; flex-direction: column; gap: 16px; max-width: 660px;">
       <h2 data-en="Free guides." style="font-size: clamp(28px, 4vw, 38px); line-height: 1.16; font-weight: 700; color: #12131A;">Guías gratuitas.</h2>
-      <div class="reveal" style="background: #EDF2FF; border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 14px;">
-        <div style="width: 40px; height: 40px; border-radius: 12px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"></path></svg>
-        </div>
-        <p data-en="The newest guides appear first in each row. Swipe right to see the older ones." style="font-size: 15.5px; line-height: 1.6; font-weight: 500; color: #1D3A8A;">Las guías más nuevas aparecen primero en cada fila. Desliza a la derecha para ver las anteriores.</p>
-      </div>
+      <p data-en="The newest guides appear first in each row. Swipe right to see the older ones." style="font-size: 15px; line-height: 1.6; color: #5A5F6E;">Las más nuevas van primero. Deslizá para ver las anteriores.</p>
       <p data-en="Pick the ones you want and they'll be emailed to you (the guides are written in Spanish)." style="font-size: clamp(15px, 1.6vw, 17px); line-height: 1.7; color: #5A5F6E;">Elegí las que te sirvan y te llegan al correo.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+        <h3 data-en="Useful tips for your business" style="font-size: 26px; line-height: 1.25; font-weight: 700; color: var(--accent);">Tips útiles para tu negocio</h3>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="arrow" data-rail-left="rail-guias-negocio" style="width: 40px; height: 40px; border: 1px solid #DDE0E7; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#12131A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;" aria-hidden="true"><path d="m14.5 5-7 7 7 7"></path></svg>
+          </button>
+          <button class="arrow" data-rail-right="rail-guias-negocio" style="width: 40px; height: 40px; border: 1px solid #DDE0E7; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#12131A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;" aria-hidden="true"><path d="m9.5 5 7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div id="rail-guias-negocio" class="rail" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 20px 40px; margin: -14px -20px -40px; scroll-padding: 0 20px;"></div>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 20px;">
@@ -163,21 +174,6 @@
       <div id="rail-guias-claude" class="rail" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 20px 40px; margin: -14px -20px -40px; scroll-padding: 0 20px;"></div>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 20px;">
-      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-        <h3 data-en="AI automations for your business" style="font-size: 26px; line-height: 1.25; font-weight: 700; color: var(--accent);">Automatizaciones con IA para tu negocio</h3>
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <button class="arrow" data-rail-left="rail-guias-negocio" style="width: 40px; height: 40px; border: 1px solid #DDE0E7; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#12131A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;" aria-hidden="true"><path d="m14.5 5-7 7 7 7"></path></svg>
-          </button>
-          <button class="arrow" data-rail-right="rail-guias-negocio" style="width: 40px; height: 40px; border: 1px solid #DDE0E7; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#12131A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;" aria-hidden="true"><path d="m9.5 5 7 7-7 7"></path></svg>
-          </button>
-        </div>
-      </div>
-      <div id="rail-guias-negocio" class="rail" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 20px 40px; margin: -14px -20px -40px; scroll-padding: 0 20px;"></div>
-    </div>
-
     <div style="display: flex; flex-direction: column; gap: 14px;">
       <h3 data-en="Learn AI automations from scratch" style="font-size: 26px; line-height: 1.25; font-weight: 700; color: var(--accent);">Aprende automatizaciones con IA desde cero</h3>
       <p data-en="Guides in progress..." style="font-size: 20px; font-weight: 500; color: #12131A;">Guías en proceso...</p>
@@ -187,9 +183,12 @@
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
         <div style="display: flex; flex-direction: column; gap: 6px;">
           <h3 id="picked-title" style="font-size: 21px; line-height: 1.3; font-weight: 700; color: #12131A;"></h3>
-          <p data-en="Fill in your details and I'll email them to you right now." style="font-size: 14.5px; line-height: 1.6; color: #5A5F6E;">Completá tus datos y te las mando al correo ahora mismo.</p>
+          <p data-en="Leave your details and we will email them." style="font-size: 14.5px; line-height: 1.6; color: #5A5F6E;">Dejá tus datos y te las enviamos.</p>
         </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn" id="add-more" data-en="↑ Add more guides" style="font-size: 13.5px; font-weight: 500; color: #ffffff; background: var(--accent); border-radius: 8px; padding: 9px 16px;">↑ Agregar más guías</button>
         <button class="btn" id="clear-picks" data-en="Clear selection" style="font-size: 13.5px; font-weight: 500; color: #5A5F6E; background: #ffffff; border: 1px solid #DDE0E7; border-radius: 8px; padding: 9px 16px;">Limpiar selección</button>
+        </div>
       </div>
 
       <div id="guia-fields">
@@ -221,13 +220,7 @@
     </div>
 
     <p id="guias-empty" data-en="Tap the guides you'd like to download to continue." style="font-size: 14.5px; color: #8C91A0;">Tocá las guías que quieras descargar para continuar.</p>
-
-    <div class="reveal" style="background: #EDF2FF; border-radius: 16px; padding: 20px 24px; display: flex; align-items: center; gap: 14px;">
-      <div style="width: 40px; height: 40px; border-radius: 12px; background: #ffffff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#2F6BFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"></path></svg>
-      </div>
-      <p data-en="We keep publishing free guides all the time, so feel free to stop by regularly." style="font-size: 15.5px; line-height: 1.6; font-weight: 500; color: #1D3A8A;">Seguimos publicando guías gratuitas todo el tiempo, puedes pasarte regularmente.</p>
-    </div>
+      <p data-en="We publish new guides often. Come back any time." style="font-size: 15px; line-height: 1.6; color: #5A5F6E;">Publicamos guías nuevas seguido. Volvé cuando querás.</p>
 
   </div>
 </div>
@@ -282,7 +275,7 @@
   <svg viewBox="0 0 24 24" fill="#ffffff" style="width: 30px; height: 30px;" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.86.5 3.6 1.38 5.1L2 22l5.05-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.46.06-1.02.08-1.65-.1-.38-.11-.86-.27-1.48-.53-2.6-1.12-4.3-3.74-4.43-3.92-.13-.18-1.06-1.41-1.06-2.69 0-1.28.67-1.9.9-2.16.24-.26.52-.32.7-.32h.5c.16 0 .37-.03.58.44.22.5.74 1.74.8 1.86.06.13.1.28.02.46-.08.18-.13.28-.26.43-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.67 1.1 1.44 1.78.99.88 1.83 1.16 2.09 1.29.26.13.41.11.56-.07.15-.18.65-.75.82-1.01.17-.26.34-.22.57-.13.24.08 1.5.71 1.76.84.26.13.43.19.5.3.06.13.06.7-.16 1.32Z"></path></svg>
 </a>
 
-<script src="script.js?v=20261127b"></script>
+<script src="script.js?v=20261204d"></script>
 <script src="neiro-fx.js"></script>
 <script src="neiro-extras.js"></script>
 </body>

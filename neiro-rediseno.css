@@ -465,3 +465,4 @@ a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color
   .wb-stack { min-height: clamp(400px, 38vw, 560px); }
   .wb-copy h1 { font-size: clamp(34px, 4.7vw, 78px); }
 }
+.wb-band::after { height: 1px; background: #12131A; }

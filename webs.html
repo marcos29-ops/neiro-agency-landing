@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es" data-en-title="Websites for your business · Neiro Agency" data-en-desc="Websites built for your business, with booking or contact through WhatsApp and payments with ONVO. See our demos by type of business.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Páginas web para tu negocio · Neiro Agency</title>
+<meta name="description" content="Páginas web propias para tu negocio, con reserva o contacto por WhatsApp y cobros con ONVO. Mirá nuestras demos por tipo de negocio.">
+<meta property="og:title" content="Páginas web para tu negocio · Neiro Agency">
+<meta property="og:description" content="Páginas web propias para tu negocio, con reserva o contacto por WhatsApp y cobros con ONVO. Mirá nuestras demos por tipo de negocio.">
+<meta property="og:image" content="https://www.neiro.agency/img/og-image.png">
+<meta property="og:url" content="https://www.neiro.agency/webs.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Páginas web para tu negocio · Neiro Agency">
+<meta name="twitter:description" content="Páginas web propias para tu negocio, con reserva o contacto por WhatsApp y cobros con ONVO. Mirá nuestras demos por tipo de negocio.">
+<meta name="twitter:image" content="https://www.neiro.agency/img/og-image.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="/icon-192.png?v=2" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="canonical" href="https://www.neiro.agency/webs.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  :root { --accent: #2F6BFF; }
+  * { box-sizing: border-box; }
+  html { background: #ffffff; }
+  body { margin: 0; background: #ffffff; color: #12131A; font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-x: hidden; overscroll-behavior-x: none; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: #1D46C7; }
+  h1, h2, h3 { font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; margin: 0; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  input, select, textarea { font-family: inherit; font-size: 15px; color: #12131A; background: #ffffff; border: 1px solid #DDE0E7; border-radius: 10px; padding: 14px 16px; outline: none; width: 100%; transition: border-color .2s ease, box-shadow .2s ease; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,107,255,.14); }
+  input::placeholder, textarea::placeholder { color: #A2A7B5; }
+  @keyframes dcFadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .reveal { transition: opacity .8s cubic-bezier(.22,.68,.3,1), transform .8s cubic-bezier(.22,.68,.3,1); }
+  body[data-anim="on"] .reveal { opacity: 0; transform: translateY(22px); }
+  body[data-anim="on"] .reveal.is-in { opacity: 1; transform: none; }
+  .btn { cursor: pointer; user-select: none; transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, background-color .22s ease, border-color .22s ease; border: none; font: inherit; }
+  .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 12px 28px rgba(47,107,255,.28); }
+  a.btn:not(.btn-ghost), a.btn:not(.btn-ghost):hover { color: #ffffff; }
+  a.nav-cta, a.nav-cta:hover { color: #ffffff !important; background: #FF6A3D; }
+  a.nav-cta:hover { background: #E85A2E; }
+  .pill-tag { display: inline-block; transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease; }
+  .pill-tag:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 10px 20px rgba(47,107,255,.18); }
+  .wa-float { position: fixed; bottom: 24px; right: 24px; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(37,211,102,.4); z-index: 500; }
+  .wa-float:hover { box-shadow: 0 14px 32px rgba(37,211,102,.5) !important; }
+  a.nav-link { display: inline-block; transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  a.nav-link:hover { transform: translateY(-2px) scale(1.06); }
+  .btn:active { transform: translateY(0); box-shadow: none; }
+  .field-error { font-size: 13px; color: #C0392B; }
+  .info-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: #E8EAEF; border: 1px solid #E8EAEF; border-radius: 18px; overflow: hidden; }
+  @media (min-width: 640px) { .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 900px) { .info-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .lang-btn.is-active { color: #ffffff !important; background: #FF6A3D !important; }
+  .lang-btn, .btn, a { touch-action: manipulation; }
+  @media (max-width: 480px) {
+    .lang-btn { padding: 9px 15px !important; font-size: 14px !important; }
+    .phone-row select, .phone-row input { font-size: 16px !important; }
+    .footer-row { flex-direction: column; justify-content: center; text-align: center; }
+    .footer-row .footer-meta { align-items: center; }
+  }
+  @media (max-width: 640px) {
+    .header-outer { justify-content: space-between; }
+    .header-logo { order: 1; }
+    .header-toggle { order: 2; margin-left: 0; }
+    .header-links { order: 3; flex-basis: 100%; }
+    .header-links { gap: 6px !important; }
+    .header-links .nav-cta { font-size: 12px !important; padding: 7px 10px !important; white-space: nowrap; }
+  }
+  .lang-btn:not(.is-active) { color: #777C8A !important; background: transparent !important; }
+  [hidden] { display: none !important; }
+  a.contact-link { text-decoration: none; color: inherit; }
+  a.contact-link:hover .contact-text, a.contact-link.contact-mail:hover { text-decoration: underline; text-underline-offset: 3px; }
+  a.contact-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  @keyframes dcFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dcPopIn { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+  .modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(18,19,26,.55); animation: dcFade .2s ease both; }
+  .modal-card { position: relative; width: 100%; max-width: 420px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; background: #ffffff; border-radius: 20px; padding: 36px 28px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: 0 24px 60px rgba(18,19,26,.28); animation: dcPopIn .28s cubic-bezier(.22,.68,.3,1) both; }
+  .modal-x { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border: none; background: transparent; border-radius: 10px; font-size: 26px; line-height: 1; color: #5A5F6E; cursor: pointer; transition: background-color .2s ease; }
+  .modal-x:hover { background: #F1F3F8; }
+  .modal-icon { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .modal-icon.ok { background: var(--accent); }
+  .modal-icon.err { background: #C0392B; }
+  .modal-card h3 { font-size: 21px; line-height: 1.3; font-weight: 700; color: #12131A; }
+  .modal-card p { font-size: 15px; line-height: 1.6; color: #444C63; }
+  .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .btn, .modal-card, .modal-backdrop { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+<link rel="stylesheet" href="neiro-theme.css?v=20261111">
+<link rel="preconnect" href="https://chatwoot.neiro.agency" crossorigin>
+<link rel="preload" as="script" href="https://chatwoot.neiro.agency/packs/js/sdk.js">
+<link rel="stylesheet" href="ajustes.css">
+<link rel="stylesheet" href="neiro-rediseno.css?v=20261212n">
+</head>
+<body>
+
+<div id="site-header" style="border-bottom: 1px solid #ECEDF1; background: #ffffff; position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 10;">
+  <div class="header-outer" style="max-width: 1160px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 40px); display: flex; align-items: center; justify-content: flex-start; gap: 16px 20px; flex-wrap: wrap;">
+    <a href="index.html" class="header-logo" style="font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; display: flex; gap: 7px;">
+      <span style="color: #12131A;">Neiro</span><span style="color: var(--accent);">Agency</span>
+    </a>
+    <div class="header-links" style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <a href="index.html" class="btn nav-cta" data-en="Home" style="font-size: 13.5px; font-weight: 500; border-radius: 999px; padding: 8px 16px;">Inicio</a>
+      <a href="webs.html" class="btn nav-cta" data-en="Websites" style="font-size: 13.5px; font-weight: 500; border-radius: 999px; padding: 8px 16px;">Páginas web</a>
+      <a href="recursos.html" class="btn nav-cta" data-en="Free resources" style="font-size: 13.5px; font-weight: 500; border-radius: 999px; padding: 8px 16px;">Recursos gratuitos</a>
+    </div>
+    <div class="header-toggle" style="display: flex; align-items: center; gap: 2px; border: 1px solid #E4E6EC; border-radius: 999px; padding: 4px; margin-left: auto;">
+        <button class="btn lang-btn is-active" id="lang-es" style="font-size: 13px; font-weight: 500; border-radius: 999px; padding: 5px 13px;">ES</button>
+        <button class="btn lang-btn" id="lang-en" style="font-size: 13px; font-weight: 500; border-radius: 999px; padding: 5px 13px;">EN</button>
+      </div>
+  </div>
+</div>
+<div id="header-spacer"></div>
+
+<main>
+  <div class="wb-top">
+  <section class="wb-hero">
+    <div class="wb-copy">
+      <h1 data-en="A website built for your business.">Una página web hecha para tu negocio.</h1>
+      <p data-en="Your own design, with a WhatsApp button and booking or direct contact. If you need it, we add payments with ONVO and an AI agent that talks to whoever visits.">Diseño propio, con botón de WhatsApp y reserva o contacto directo. Si lo necesitás, le sumamos cobros con ONVO y un agente de IA que atiende a quien entra.</p>
+      <a class="nh-btn cta-orange" href="contacto.html?interes=web" data-en="Book a call">Agenda una llamada</a>
+    </div>
+    <div class="wb-stack" role="img" aria-label="Maquetas de ejemplo de páginas web con botón de WhatsApp y cobro con ONVO" data-en-aria="Sample website mockups with a WhatsApp button and ONVO payment">
+      <div class="wb-fr f1"><div class="sv-vh"><span class="sv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-en="Sample website">Página de ejemplo</span><span class="nh-ej" data-en="Example">Ejemplo</span></div>
+        <div class="bd"><div class="ph w1"></div><div class="ph w2"></div><div class="ph w3"></div><div class="tiles"><i></i><i></i><i></i></div></div></div>
+      <div class="wb-fr f2"><div class="sv-vh"><span class="sv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-en="Sample website">Página de ejemplo</span><span class="nh-ej" data-en="Example">Ejemplo</span></div>
+        <div class="bd"><div class="ph w1"></div><div class="ph w3"></div><div class="acts"><span class="wa" data-en="Book on WhatsApp">Reservar por WhatsApp</span><span class="pay" data-en="Pay with ONVO">Pagar con ONVO</span></div></div></div>
+      <div class="wb-fr f3"><div class="sv-vh"><span class="sv-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-en="Sample website">Página de ejemplo</span><span class="nh-ej" data-en="Example">Ejemplo</span></div>
+        <div class="bd"><div class="ph w2"></div><div class="tiles"><i></i><i></i><i></i></div><div class="ph w3"></div></div></div>
+    </div>
+  </section>
+  </div>
+
+  <section class="wb-band" id="incluye">
+    <div class="wb-band-in">
+      <div class="wb-band-head">
+        <h2 data-en="What can be included in your website.">Qué se puede incluir en tu web.</h2>
+        <p data-en="Each website is built around the business. These are the pieces we can add to it." >Cada web se arma a la medida del negocio. Estas son las piezas que se le pueden sumar.</p>
+      </div>
+      <ul class="wb-inc-grid">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg></span><div class="tx"><b><span data-en="Your own design">Diseño propio</span></b><span class="d" data-en="A website designed around your business and the way you work.">Una web diseñada para tu negocio y tu forma de trabajar.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M8 10h8M8 13h5"/></svg></span><div class="tx"><b><span data-en="WhatsApp chat">Chat de WhatsApp</span></b><span class="d" data-en="A button so people can message you directly, with the message already written.">Un botón para que te escriban directo, con el mensaje ya armado.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><div class="tx"><b><span data-en="Booking or contact">Reserva o contacto</span></b><span class="d" data-en="So visitors can book an appointment or leave their details from the site.">Para que agenden una cita o te dejen sus datos desde la web.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16c1.5 1 4.5 1 6 0"/></svg></span><div class="tx"><b><span data-en="Built-in AI agent">Agente de IA integrado</span><em data-en="Optional">Opcional</em></b><span class="d" data-en="Answers the questions of whoever visits your website, at any hour.">Responde las dudas de quien visita tu web, a cualquier hora.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span><div class="tx"><b><span data-en="Payments with ONVO">Cobros con ONVO</span><em data-en="Optional">Opcional</em></b><span class="d" data-en="Take payments on the website, in a custom app or inside the WhatsApp chat.">Cobrá en la web, en una aplicación a medida o dentro del chat de WhatsApp.</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><div class="tx"><b><span data-en="Whatever your business needs">Lo que necesite tu negocio</span></b><span class="d" data-en="We define it together on the call.">Lo definimos juntos en la llamada.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wb-gal" id="ejemplos">
+    <h2 data-en="Our demos, by type of business.">Nuestras demos, por tipo de negocio.</h2>
+    <p data-en="Each demo uses a fictional business and is marked as a Demo. Open one to browse it as if it were your own website.">Cada demo usa un negocio ficticio y va marcada como Demo. Abrí una para recorrerla como si fuera tu propia web.</p>
+    <div class="wb-pills" role="tablist" aria-label="Tipo de web" data-en-aria="Type of website">
+      <span class="wb-ind" aria-hidden="true"></span>
+      <button type="button" class="wb-pill is-active" role="tab" id="tab-2d" aria-selected="true" aria-controls="demos-grid" data-wb="2d"><span data-en="Static websites (2D)">Webs estáticas (2D)</span></button>
+      <button type="button" class="wb-pill" role="tab" id="tab-3d" aria-selected="false" aria-controls="demos-3d" tabindex="-1" data-wb="3d"><span data-en="3D websites">Webs 3D</span></button>
+    </div>
+    <div class="wb-slider" id="wb-slider">
+      <div class="wb-track" id="wb-track">
+        <div class="wb-pane" id="pane-2d">
+          <div class="wb-grid" id="demos-grid" role="tabpanel" aria-labelledby="tab-2d"></div>
+        </div>
+        <div class="wb-pane" id="pane-3d" aria-hidden="true" inert>
+          <div class="wb-3d" id="demos-3d" role="tabpanel" aria-labelledby="tab-3d">
+            <span class="wb-3d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></span>
+            <em data-en="Under construction">En construcción</em>
+            <h3 data-en="3D websites are under construction.">Las webs 3D están en construcción.</h3>
+            <p data-en="We are building the first 3D demos. When they are ready, you will see them here.">Estamos armando las primeras demos en 3D. Cuando estén listas, las vas a ver acá.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wb-cta">
+    <div>
+      <h2 data-en="Don't see your type of business? Tell us what you do and we'll build it.">¿No ves tu tipo de negocio? Contanos qué hacés y lo armamos.</h2>
+      <p data-en="Write to us about what your business does. If we already have a similar demo, we'll show it to you; if not, we'll build yours from scratch.">Escribinos a qué se dedica tu negocio. Si ya tenemos una demo parecida, te la mostramos; si no, armamos la tuya desde cero.</p>
+      <div class="end-cta-btns"><a class="nh-btn cta-orange" href="contacto.html?interes=web" data-en="Tell us what you do">Contanos qué hacés</a><a class="sv-btn cta-ink" href="index.html#casos-de-uso" data-en="See our services">Ver los servicios</a></div>
+    </div>
+  </section>
+</main>
+
+<div class="sec-dark sec-footer" style="border-top: 1px solid #ECEDF1; background: #FAFBFD;">
+  <div style="max-width: 1160px; margin: 0 auto; padding: clamp(48px, 6vw, 64px) clamp(20px, 4vw, 40px) 32px; display: flex; flex-direction: column; gap: 32px;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px;">
+      <div style="display: flex; flex-direction: column; gap: 14px; max-width: 300px;">
+        <a href="index.html" style="font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; display: flex; gap: 6px;">
+          <span style="color: #12131A;">Neiro</span><span style="color: var(--accent);">Agency</span>
+        </a>
+        <p data-en="AI automation for businesses." style="font-size: 14px; color: #8C91A0; line-height: 1.6;">Automatización con IA para negocios.</p>
+        <a class="contact-link" href="mailto:soluciones@neiro.agency" style="display: flex; align-items: center; gap: 9px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8C91A0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px; flex-shrink: 0;" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>
+          <span style="font-size: 14px; color: #5A5F6E;">soluciones@neiro.agency</span>
+        </a>
+        <a class="contact-link" href="https://wa.me/50671907855?text=Hola%2C%20quiero%20agendar%20mi%20llamada%20gratuita%20con%20Neiro%20Agency" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 9px;">
+          <svg viewBox="0 0 24 24" fill="#25D366" style="width: 16px; height: 16px; flex-shrink: 0;" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.86.5 3.6 1.38 5.1L2 22l5.05-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z"></path></svg>
+          <span data-en="Free consultation via WhatsApp" style="font-size: 14px; color: #5A5F6E;">Consulta gratis por WhatsApp</span>
+        </a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span data-en="Navigation" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #12131A;">Navegación</span>
+        <a href="index.html" class="nav-link" data-en="Home" style="font-size: 14.5px; color: #5A5F6E;">Inicio</a>
+        <a href="webs.html" class="nav-link" data-en="Websites" style="font-size: 14.5px; color: #5A5F6E;">Páginas web</a>
+        <a href="recursos.html" class="nav-link" data-en="Free resources" style="font-size: 14.5px; color: #5A5F6E;">Recursos gratuitos</a>
+        <a href="informacion.html" class="nav-link" data-en="Contact information" style="font-size: 14.5px; color: #5A5F6E;">Información de contacto</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <span data-en="Support" style="font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #12131A;">Soporte</span>
+        <a href="index.html#faq" class="nav-link" data-en="FAQ" style="font-size: 14.5px; color: #5A5F6E;">Preguntas frecuentes</a>
+        <a href="privacidad.html" class="nav-link" data-en="Privacy policy" style="font-size: 14.5px; color: #5A5F6E;">Política de privacidad</a>
+      </div>
+    </div>
+    <div class="footer-row" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid #E8EAEF;">
+      <span data-en="© 2026 Neiro Agency. All rights reserved." style="font-size: 12.5px; color: #B0B4C0;">© 2026 Neiro Agency. Todos los derechos reservados.</span>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-text">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button type="button" class="modal-x" id="modal-x" data-close aria-label="Cerrar">&times;</button>
+    <div class="modal-icon ok" id="modal-icon"></div>
+    <h3 id="modal-title"></h3>
+    <p id="modal-text"></p>
+    <button type="button" class="btn" id="modal-ok" data-close style="margin-top: 8px; width: 100%; font-size: 15px; font-weight: 500; color: #ffffff; background: var(--accent); border-radius: 10px; padding: 14px 24px;"></button>
+  </div>
+</div>
+
+<a class="btn wa-float" href="https://wa.me/50671907855?text=Hola%2C%20quiero%20agendar%20mi%20llamada%20gratuita%20con%20Neiro%20Agency" target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#ffffff" style="width: 30px; height: 30px;" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.86.5 3.6 1.38 5.1L2 22l5.05-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.46.06-1.02.08-1.65-.1-.38-.11-.86-.27-1.48-.53-2.6-1.12-4.3-3.74-4.43-3.92-.13-.18-1.06-1.41-1.06-2.69 0-1.28.67-1.9.9-2.16.24-.26.52-.32.7-.32h.5c.16 0 .37-.03.58.44.22.5.74 1.74.8 1.86.06.13.1.28.02.46-.08.18-.13.28-.26.43-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.67 1.1 1.44 1.78.99.88 1.83 1.16 2.09 1.29.26.13.41.11.56-.07.15-.18.65-.75.82-1.01.17-.26.34-.22.57-.13.24.08 1.5.71 1.76.84.26.13.43.19.5.3.06.13.06.7-.16 1.32Z"></path></svg>
+</a>
+
+<script src="script.js?v=20261212n"></script>
+<script src="neiro-fx.js"></script>
+<script src="neiro-extras.js"></script>
+</body>
+</html>

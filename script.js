@@ -109,6 +109,57 @@
   function t() { return STRINGS[lang]; }
 
   var picked = {};
+  // Webs de ejemplo (webs.html). Cuando una demo esté publicada: estado "disponible", su url (https) y su imagen (captura).
+  // Mientras tanto la tarjeta dice "En proceso" y no enlaza a nada.
+  var DEMOS = [
+    { rubro: { es: 'Escuela de manejo', en: 'Driving school' }, nombre: 'Ruta Clara', estado: 'disponible', url: 'https://ruta-clara-manejo-demo.vercel.app', imagen: 'img/demos/ruta-clara.jpg',
+      tipo: { es: 'Escuela de manejo', en: 'Driving school' },
+      desc: { es: 'Que el alumno sepa cuánto paga antes de escribir. Precios a la vista, instructores con nombre y reserva por WhatsApp.', en: 'Let students know what they will pay before they write. Prices upfront, instructors with names and booking on WhatsApp.' } },
+    { rubro: { es: 'Estética', en: 'Beauty & aesthetics' }, nombre: 'Lumbre Estética', estado: 'disponible', url: 'https://lumbre-estetica-demo.vercel.app', imagen: 'img/demos/estetica.jpg',
+      tipo: { es: 'Estética facial', en: 'Facial aesthetics' },
+      desc: { es: 'Una carta de tratamientos con precio y duración. Quien llega elige con calma y reserva por WhatsApp.', en: 'A treatment menu with price and duration. Visitors choose calmly and book on WhatsApp.' } },
+    { rubro: { es: 'Salón de belleza', en: 'Hair salon' }, nombre: 'Malva Studio', estado: 'disponible', url: 'https://malva-salon-demo.vercel.app', imagen: 'img/demos/salon.jpg',
+      tipo: { es: 'Salón de belleza', en: 'Hair salon' },
+      desc: { es: 'Color, cortes, uñas, cejas y maquillaje en una sola página, con las citas directo por WhatsApp.', en: 'Color, cuts, nails, brows and makeup on a single page, with appointments straight through WhatsApp.' } },
+    { rubro: { es: 'Barbería', en: 'Barbershop' }, nombre: 'Casa Filo', estado: 'disponible', url: 'https://casa-filo-barberia-demo.vercel.app', imagen: 'img/demos/barberia.jpg',
+      tipo: { es: 'Barbería', en: 'Barbershop' },
+      desc: { es: 'El estilo de la barbería a la vista y la cita reservada por WhatsApp, sin llamadas de por medio.', en: 'The barbershop\'s style on display and the appointment booked on WhatsApp, with no phone calls in between.' } },
+    { rubro: { es: 'Odontología', en: 'Dentistry' }, nombre: 'Dental Bajo el Roble', estado: 'disponible', url: 'https://bajo-el-roble-odontologia-demo.vercel.app', imagen: 'img/demos/odontologia.jpg',
+      tipo: { es: 'Clínica dental', en: 'Dental clinic' },
+      desc: { es: 'Que el paciente decida con confianza. Plan de tratamiento por escrito con precio cerrado, planes anuales y citas por WhatsApp.', en: 'Help patients decide with confidence. A written treatment plan with a fixed price, yearly plans and appointments on WhatsApp.' } },
+    { rubro: { es: 'Clínica o centro médico', en: 'Medical clinic' }, nombre: 'Centro Médico Ceiba', estado: 'disponible', url: 'https://ceiba-clinica-demo.vercel.app', imagen: 'img/demos/clinica.jpg',
+      tipo: { es: 'Clínica multiespecialidad', en: 'Multi-specialty clinic' },
+      desc: { es: 'Especialidades, urgencias, laboratorio e imágenes en un solo lugar, y la cita pedida por WhatsApp.', en: 'Specialties, emergencies, lab and imaging in one place, with the appointment requested on WhatsApp.' } },
+    { rubro: { es: 'Fisioterapia', en: 'Physiotherapy' }, nombre: 'Andar Fisioterapia', estado: 'disponible', url: 'https://andar-fisioterapia-demo.vercel.app', imagen: 'img/demos/fisioterapia.jpg',
+      tipo: { es: 'Fisioterapia', en: 'Physiotherapy' },
+      desc: { es: 'El paciente marca dónde le duele y ve el tratamiento, las sesiones y el precio antes de pedir su cita.', en: 'Patients point to where it hurts and see the treatment, sessions and price before asking for an appointment.' } },
+    { rubro: { es: 'Fotografía', en: 'Photography' }, nombre: 'Lente Vivo', estado: 'disponible', url: 'https://lente-vivo-fotografia-demo.vercel.app', imagen: 'img/demos/fotografia.jpg',
+      tipo: { es: 'Estudio de fotografía', en: 'Photography studio' },
+      desc: { es: 'Paquetes y galería a la vista para graduaciones, carreras, sesiones y bodas, con contacto directo por WhatsApp.', en: 'Packages and gallery on display for graduations, races, sessions and weddings, with direct contact on WhatsApp.' } },
+    { rubro: { es: 'Inmobiliaria', en: 'Real estate' }, nombre: 'Raíz Occidente', estado: 'disponible', url: 'https://raiz-occidente-inmobiliaria-demo.vercel.app', imagen: 'img/demos/inmobiliaria.jpg',
+      tipo: { es: 'Inmobiliaria', en: 'Real estate agency' },
+      desc: { es: 'Casas, lotes y fincas por zona en un mapa, con los papeles revisados a la vista y una guía de compra.', en: 'Houses, lots and farms by area on a map, with checked paperwork in plain sight and a buying guide.' } },
+    { rubro: { es: 'Taller mecánico', en: 'Auto repair shop' }, nombre: 'Torque', estado: 'disponible', url: 'https://torque-taller-demo.vercel.app', imagen: 'img/demos/taller.jpg',
+      tipo: { es: 'Taller mecánico', en: 'Auto repair shop' },
+      desc: { es: 'Más que una web: un panel para el taller con órdenes de trabajo, inventario de repuestos y seguimiento de cada vehículo.', en: 'More than a website: a dashboard for the shop with work orders, parts inventory and tracking of every vehicle.' } },
+    { rubro: { es: 'Venta de autos', en: 'Car dealership' }, nombre: 'Cañaveral Motors', estado: 'disponible', url: 'https://canaveral-autos-demo.vercel.app', imagen: 'img/demos/autos.jpg',
+      tipo: { es: 'Venta de autos usados', en: 'Used car dealership' },
+      desc: { es: 'Catálogo con filtro por tipo y presupuesto, la ficha con los papeles a la vista y una calculadora de cuota.', en: 'A catalog filtered by type and budget, with paperwork on each listing and an installment calculator.' } },
+    { rubro: { es: 'Vidrios para autos', en: 'Auto glass' }, nombre: 'Cristal Ruta', estado: 'disponible', url: 'https://cristal-ruta-vidrios-demo.vercel.app', imagen: 'img/demos/vidrios.jpg',
+      tipo: { es: 'Vidrios para autos', en: 'Auto glass' },
+      desc: { es: 'Cotizar el parabrisas o el polarizado en un minuto, con precio estimado al instante y servicio a domicilio.', en: 'Quote a windshield or tint in a minute, with an instant estimated price and at-home service.' } },
+    { rubro: { es: 'Ferretería', en: 'Hardware store' }, nombre: 'Ferretería El Cerro Alto', estado: 'disponible', url: 'https://cerro-alto-ferreteria-demo.vercel.app', imagen: 'img/demos/ferreteria.jpg',
+      tipo: { es: 'Ferretería', en: 'Hardware store' },
+      desc: { es: 'El volante de ofertas por departamento, la cotización por WhatsApp y la entrega en la obra.', en: 'The offers flyer by department, quotes on WhatsApp and delivery to the job site.' } },
+    { rubro: { es: 'Videojuegos', en: 'Video games' }, nombre: 'Nivel Uno Games', estado: 'disponible', url: 'https://nivel-uno-videojuegos-demo.vercel.app', imagen: 'img/demos/videojuegos.jpg',
+      tipo: { es: 'Tienda de videojuegos', en: 'Video game store' },
+      desc: { es: 'Una tienda en línea de consolas, juegos y accesorios, con garantía y envíos a todo el país.', en: 'An online store for consoles, games and accessories, with warranty and nationwide shipping.' } }
+  ];
+  var DEMO_TXT = {
+    es: { tag: 'Demo', soon: 'En proceso', live: 'Disponible', fict: 'Demo con un negocio ficticio.', open: 'Ver demo', shot: 'Captura de la demo' },
+    en: { tag: 'Demo', soon: 'In progress', live: 'Available', fict: 'Demo with a fictional business.', open: 'View demo', shot: 'Screenshot of the demo' }
+  };
+
   var linkedId = null; // guía única que llegó por ?g=
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -544,6 +595,36 @@
     });
   }); }
 
+  function renderDemos() {
+    var grid = document.getElementById('demos-grid');
+    if (!grid) { return; }
+    var d = DEMO_TXT[lang];
+    while (grid.firstChild) { grid.removeChild(grid.firstChild); }
+    DEMOS.forEach(function (demo) {
+      var ok = demo.estado === 'disponible' && /^https:\/\//.test(demo.url || '');
+      var card = document.createElement('article'); card.className = 'wb-card';
+      var shot = document.createElement('div'); shot.className = 'wb-shot';
+      if (ok && demo.imagen) {
+        var img = document.createElement('img'); img.src = demo.imagen; img.alt = d.shot + (demo.nombre ? ': ' + demo.nombre : ''); img.width = 1000; img.height = 625; img.loading = 'lazy'; shot.appendChild(img);
+      } else {
+        var ph = document.createElement('div'); ph.className = 'wb-ph'; ph.setAttribute('aria-hidden', 'true');
+        ph.appendChild(document.createElement('i')); ph.appendChild(document.createElement('i')); ph.appendChild(document.createElement('i'));
+        shot.appendChild(ph);
+      }
+      var tag = document.createElement('span'); tag.className = 'wb-tag'; tag.textContent = d.tag; shot.appendChild(tag);
+      var body = document.createElement('div'); body.className = 'wb-body';
+      if (ok && demo.tipo) { var chip = document.createElement('span'); chip.className = 'wb-chip'; chip.textContent = demo.tipo[lang]; body.appendChild(chip); }
+      var h = document.createElement('h3'); h.textContent = (ok && demo.nombre) ? demo.nombre : demo.rubro[lang]; body.appendChild(h);
+      if (ok && demo.desc) { var ds = document.createElement('p'); ds.className = 'wb-desc'; ds.textContent = demo.desc[lang]; body.appendChild(ds); }
+      if (!ok) { var est = document.createElement('span'); est.className = 'est'; est.textContent = d.soon; body.appendChild(est); }
+      var fi = document.createElement('small'); fi.textContent = d.fict; body.appendChild(fi);
+      if (ok) {
+        var a = document.createElement('a'); a.className = 'sv-btn'; a.href = demo.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = d.open; body.appendChild(a);
+      }
+      card.appendChild(shot); card.appendChild(body); grid.appendChild(card);
+    });
+  }
+
   function applyLang(newLang) {
     lang = newLang;
     document.getElementById('lang-es').classList.toggle('is-active', lang === 'es');
@@ -560,11 +641,30 @@
       node.setAttribute('placeholder', lang === 'en' ? node.getAttribute('data-en-ph') : node.getAttribute('data-es-ph'));
     });
 
+    document.querySelectorAll('[data-en-aria]').forEach(function (node) {
+      if (!node.hasAttribute('data-es-aria')) { node.setAttribute('data-es-aria', node.getAttribute('aria-label')); }
+      node.setAttribute('aria-label', lang === 'en' ? node.getAttribute('data-en-aria') : node.getAttribute('data-es-aria'));
+    });
+
+    var rootEl = document.documentElement;
+    if (rootEl.hasAttribute('data-en-title')) {
+      if (!rootEl.hasAttribute('data-es-title')) { rootEl.setAttribute('data-es-title', document.title); }
+      document.title = lang === 'en' ? rootEl.getAttribute('data-en-title') : rootEl.getAttribute('data-es-title');
+    }
+    if (rootEl.hasAttribute('data-en-desc')) {
+      var metaD = document.querySelector('meta[name="description"]');
+      if (metaD) {
+        if (!rootEl.hasAttribute('data-es-desc')) { rootEl.setAttribute('data-es-desc', metaD.getAttribute('content')); }
+        metaD.setAttribute('content', lang === 'en' ? rootEl.getAttribute('data-en-desc') : rootEl.getAttribute('data-es-desc'));
+      }
+    }
+
     var privacyLink = document.getElementById('privacy-link');
     if (privacyLink) { privacyLink.href = lang === 'en' ? 'privacidad.html?lang=en' : 'privacidad.html'; }
 
     if (window.$chatwoot && typeof window.$chatwoot.setLocale === 'function') { window.$chatwoot.setLocale(lang); }
     renderGuias();
+    renderDemos();
     if (typeof syncHeaderSpacer === 'function') { syncHeaderSpacer(); }
   }
 
@@ -698,5 +798,64 @@
     }
   }
 
+    // webs.html: selector 2D / 3D con deslizamiento horizontal (las webs 3D siguen en construcción)
+  var wbPills = [].slice.call(document.querySelectorAll('.wb-pill'));
+  if (wbPills.length) {
+    var wbSlider = document.getElementById('wb-slider');
+    var wbTrack = document.getElementById('wb-track');
+    var wbPane = { '2d': document.getElementById('pane-2d'), '3d': document.getElementById('pane-3d') };
+    var wbInd = document.querySelector('.wb-ind');
+    var wbCurrent = '2d';
+    var placeInd = function () {
+      var on = document.querySelector('.wb-pill.is-active');
+      if (wbInd && on) { wbInd.style.width = on.offsetWidth + 'px'; wbInd.style.transform = 'translateX(' + on.offsetLeft + 'px)'; }
+    };
+    var fitHeight = function () {
+      if (wbSlider && wbPane[wbCurrent]) { wbSlider.style.height = wbPane[wbCurrent].offsetHeight + 'px'; }
+    };
+    var selectWb = function (kind, focus) {
+      wbCurrent = kind;
+      wbPills.forEach(function (p) {
+        var on = p.getAttribute('data-wb') === kind;
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-selected', on ? 'true' : 'false');
+        p.setAttribute('tabindex', on ? '0' : '-1');
+        if (on && focus) { p.focus(); }
+      });
+      Object.keys(wbPane).forEach(function (k) {
+        var active = k === kind;
+        if (active) { wbPane[k].removeAttribute('inert'); wbPane[k].setAttribute('aria-hidden', 'false'); }
+        else { wbPane[k].setAttribute('inert', ''); wbPane[k].setAttribute('aria-hidden', 'true'); }
+      });
+      if (wbTrack) { wbTrack.classList.toggle('is-3d', kind === '3d'); }
+      placeInd();
+      fitHeight();
+    };
+    wbPills.forEach(function (p, i) {
+      p.addEventListener('click', function () { selectWb(p.getAttribute('data-wb'), false); });
+      p.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          selectWb(wbPills[(i + 1) % wbPills.length].getAttribute('data-wb'), true);
+        }
+      });
+    });
+    window.addEventListener('resize', function () { placeInd(); fitHeight(); });
+    window.addEventListener('load', function () { placeInd(); fitHeight(); });
+    if (typeof ResizeObserver === 'function') {
+      var wbRo = new ResizeObserver(function () { fitHeight(); placeInd(); });
+      Object.keys(wbPane).forEach(function (k) { if (wbPane[k]) { wbRo.observe(wbPane[k]); } });
+    }
+    placeInd();
+    fitHeight();
+  }
+
+  var cMsg = document.getElementById('c-mensaje');
+  if (cMsg && !cMsg.value) {
+    var interes = new URLSearchParams(window.location.search).get('interes');
+    if (interes === 'web') { cMsg.value = 'Me interesa una página web para mi negocio. Mi negocio se dedica a: '; }
+  }
+
   renderGuias();
+  renderDemos();
 })();

@@ -507,3 +507,18 @@ a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color
 .wb-top .wb-hero { padding-bottom: 0 !important; }
 .wb-strip { position: relative !important; left: auto !important; right: auto !important; bottom: auto !important; flex: 1 1 0; min-height: 0; width: 112%; align-self: center; margin-top: clamp(40px, 6svh, 72px); margin-bottom: -90px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%) !important; mask-image: linear-gradient(to bottom, transparent 0, #000 24%) !important; }
 .wb-top .wb-hero { min-height: 100%; }
+
+/* Tira: más ancha que la pantalla, difuminada a los costados (fuerte) y arriba/abajo (pequeño), un poco más arriba */
+.wb-top .wb-strip { width: 124vw; overflow: visible; margin-top: clamp(22px, 3.4svh, 40px); margin-bottom: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%) !important;
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+@media (max-width: 900px) { .wb-top .wb-strip { width: 150vw; margin-top: clamp(20px, 3svh, 32px);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0, #000 22%, #000 78%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%) !important; } }
+
+/* Altura fija de la portada: la tira ocupa lo que queda y su difuminado inferior cae dentro de lo visible */
+.wb-top { height: max(calc(100svh - var(--hh, 76px)), 620px); min-height: 0 !important; }
+.wb-top .wb-hero { height: 100%; min-height: 0 !important; }
+.wb-top .wb-strip { flex: 1 1 0; min-height: 0; max-height: none; }
+@media (max-width: 900px) { .wb-top { height: max(calc(100svh - var(--hh, 93px)), 620px); min-height: 0 !important; } }

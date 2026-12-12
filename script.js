@@ -56,7 +56,16 @@
     { id: 'n04', tag: 'negocio', title: 'Video con IA: Higgsfield y similares', titleEn: 'AI video: Higgsfield and similar tools', desc: 'Video para anuncios y demos con Higgsfield, Runway o Kling, sin equipo.', descEn: 'Video for ads and demos with Higgsfield, Runway or Kling, no crew needed.' },
     { id: 'n05', tag: 'negocio', title: 'Small Business: instalación y uso seguro', titleEn: 'Small Business: installation and safe use', desc: 'Cómo instalarlo, qué cubre y cómo usarlo de forma segura.', descEn: 'How to install it, what it covers and how to use it safely.' },
     { id: 'n06', tag: 'negocio', title: 'Enterate antes que tu cliente: monitor de caídas', titleEn: 'Find out before your customer does: uptime monitor', desc: 'Un monitor gratuito que te avisa por correo si tu página, tienda, automatizaciones o servidor dejan de responder.', descEn: 'A free monitor that emails you when your website, store, automations or server stop responding.' },
-    { id: 'n07', tag: 'negocio', title: 'La alternativa a ManyChat que no cobra por contacto', titleEn: 'The ManyChat alternative with no per-contact fee', desc: 'Respondé por mensaje a quien comenta tu reel, con una herramienta de código abierto en tu propia cuenta.', descEn: 'Send a DM to anyone who comments on your reel, with an open source tool in your own account.' }
+    { id: 'n07', tag: 'negocio', title: 'La alternativa a ManyChat que no cobra por contacto', titleEn: 'The ManyChat alternative with no per-contact fee', desc: 'Respondé por mensaje a quien comenta tu reel, con una herramienta de código abierto en tu propia cuenta.', descEn: 'Send a DM to anyone who comments on your reel, with an open source tool in your own account.' },
+    { id: 'a01', tag: 'cero', title: 'Cómo empezar: lo que nadie te cuenta antes de automatizar', titleEn: 'How to start: what nobody tells you before automating', desc: 'La mentalidad antes que las herramientas: empezar aunque no esté todo claro y perderle el miedo al primer paso.', descEn: 'Mindset before tools: start even if nothing is clear yet and lose the fear of the first step.' },
+    { id: 'a02', tag: 'cero', title: 'Infraestructura: dónde vive tu automatización', titleEn: 'Infrastructure: where your automation lives', desc: 'Qué es un VPS, el acceso seguro, el dominio con HTTPS, y cómo se organiza todo con Docker y Coolify.', descEn: 'What a VPS is, secure access, a domain with HTTPS, and how Docker and Coolify tie it together.' },
+    { id: 'a03', tag: 'cero', title: 'n8n, Zapier o Make: qué son y en qué se diferencian', titleEn: 'n8n, Zapier or Make: what they are and how they differ', desc: 'Las tres plataformas comparadas, y cómo cambia n8n en la nube o en un servidor propio.', descEn: 'The three platforms compared, and how n8n changes in the cloud or on your own server.' },
+    { id: 'a04', tag: 'cero', title: 'Las piezas que rodean tu automatización', titleEn: 'The pieces around your automation', desc: 'Bases de datos, memoria, bases vectoriales, canales de mensajería y modelos de IA: qué hace cada una.', descEn: 'Databases, memory, vector stores, messaging channels and AI models: what each one does.' },
+    { id: 'a05', tag: 'cero', title: 'Conceptos base: APIs, webhooks, RAG y agentes', titleEn: 'Core concepts: APIs, webhooks, RAG and agents', desc: 'El vocabulario para entender cómo se conectan las piezas, y qué riesgo trae cada concepto.', descEn: 'The vocabulary to understand how the pieces connect, and the risk each concept brings.' },
+    { id: 'a06', tag: 'cero', title: 'Qué se puede automatizar en tu negocio', titleEn: 'What you can automate in your business', desc: 'Un recorrido por las áreas donde la automatización con IA aporta más, con ejemplos y riesgos.', descEn: 'A tour of the areas where AI automation helps most, with examples and risks.' },
+    { id: 'a07', tag: 'cero', title: 'Seguridad, privacidad y propiedad de los datos', titleEn: 'Security, privacy and data ownership', desc: 'Qué datos toca una automatización, quién es dueño de qué y qué hacer si algo sale mal.', descEn: 'What data an automation touches, who owns what and what to do if something goes wrong.' },
+    { id: 'a08', tag: 'cero', title: 'Cómo se ejecuta un proyecto de automatización', titleEn: 'How an automation project is run', desc: 'Preguntas para hacerte primero, qué tener listo, cómo saber si funcionó y qué señales de alerta mirar.', descEn: 'Questions to ask yourself first, what to have ready, how to tell it worked and which warning signs to watch.' },
+    { id: 'a09', tag: 'cero', title: 'Glosario de automatización con IA', titleEn: 'AI automation glossary', desc: 'Los términos de la serie explicados en una línea y en orden alfabético.', descEn: 'The series\' terms explained in one line, in alphabetical order.' },
   ];
 
   var STRINGS = {
@@ -227,7 +236,8 @@
     c21: ['search', 'wiggle'], c22: ['lock', 'pulse'], c23: ['fileplus', 'bob'], c24: ['bars', 'pulse'], c25: ['clock', 'pulse'],
     c26: ['shield', 'pulse'], c27: ['play', 'pulse'], c28: ['window', 'float'], c29: ['scan', 'pulse'], c30: ['users', 'float'], c31: ['sliders', 'wiggle'], c32: ['window', 'bob'],
     c33: ['layers', 'float'], c34: ['globe', 'bob'], c35: ['bars', 'wiggle'], c36: ['phone', 'pulse'], c37: ['target', 'pulse'], c38: ['search', 'bob'],
-    n01: ['video', 'pulse'], n02: ['user', 'float'], n03: ['plug', 'bob'], n04: ['sparkles', 'spin'], n05: ['shield', 'pulse'], n06: ['clock', 'pulse'], n07: ['chat', 'float']
+    n01: ['video', 'pulse'], n02: ['user', 'float'], n03: ['plug', 'bob'], n04: ['sparkles', 'spin'], n05: ['shield', 'pulse'], n06: ['clock', 'pulse'], n07: ['chat', 'float'],
+    a01: ['target', 'pulse'], a02: ['layers', 'float'], a03: ['network', 'pulse'], a04: ['puzzle', 'wiggle'], a05: ['code', 'pulse'], a06: ['briefcase', 'float'], a07: ['shield', 'pulse'], a08: ['compass', 'spin'], a09: ['lines', 'bob']
   };
 
   function guiaIcon(id, on) {
@@ -291,6 +301,13 @@
     GUIAS.filter(function (g) { return g.tag === 'negocio'; }).reverse().forEach(function (g) { railNegocio.appendChild(renderGuiaCard(g)); });
     GUIAS.filter(function (g) { return g.tag === 'claude'; }).reverse().forEach(function (g) { railClaude.appendChild(renderGuiaCard(g)); });
 
+    var railCero = document.getElementById('rail-guias-cero');
+    if (railCero) {
+      var leftCero = railCero.scrollLeft;
+      railCero.innerHTML = '';
+      GUIAS.filter(function (g) { return g.tag === 'cero'; }).forEach(function (g) { railCero.appendChild(renderGuiaCard(g)); });
+      railCero.scrollLeft = leftCero;
+    }
     railNegocio.scrollLeft = leftNegocio;
     railClaude.scrollLeft = leftClaude;
 

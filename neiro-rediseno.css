@@ -350,3 +350,53 @@ body { background: #ffffff; }
 .wb-body .sv-btn:hover, .wb-card:hover .sv-btn { background: #0A7236; border-color: #0A7236; color: #fff !important; transform: none; }
 .wb-card:focus-within { outline: 3px solid #9DB4FF; outline-offset: 3px; }
 .wb-gal .fill-h { --on: #ffffff; --off: #6C7DB8; }
+
+/* ---------- webs.html: portada a pantalla completa y maquetas ordenadas ---------- */
+@media (min-width: 901px) {
+  .wb-top { min-height: calc(100svh - 76px); display: flex; }
+  .wb-top .wb-hero { width: 100%; align-items: center; padding-top: clamp(28px, 4vw, 80px); padding-bottom: clamp(28px, 4vw, 80px); }
+  .wb-stack { min-height: clamp(460px, 64svh, 680px); width: 100%; max-width: 640px; justify-self: end; margin-right: 12px; }
+  .wb-fr { width: 68%; }
+  .wb-fr.f1 { right: 0; top: 0; transform: rotateY(-8deg) rotateX(2deg) rotateZ(1deg); }
+  .wb-fr.f2 { left: 6%; top: 36%; transform: rotateY(-6deg) rotateX(2deg) rotateZ(-1deg); }
+  .wb-fr.f3 { right: 0; bottom: 0; transform: rotateY(-8deg) rotateX(2deg) rotateZ(1deg); }
+}
+@media (min-width: 901px) {
+  .wb-top .wb-hero { column-gap: clamp(56px, 7vw, 160px); }
+  .wb-stack { min-height: clamp(520px, 72svh, 760px); max-width: 600px; }
+  .wb-fr { width: 64%; }
+  .wb-fr.f1 { top: 0; }
+  .wb-fr.f2 { top: 34%; left: 0; }
+  .wb-fr.f3 { bottom: 0; }
+}
+
+/* Portada: texto un poco más a la izquierda y maquetas más a la derecha */
+@media (min-width: 901px) {
+  .wb-top .wb-hero { max-width: 1760px; padding-left: clamp(20px, 3vw, 64px); padding-right: clamp(20px, 3vw, 64px); column-gap: clamp(72px, 9vw, 200px); }
+  .wb-stack { margin-right: 0; }
+}
+/* Cierre en el mismo azul oscuro que la galería: un solo bloque oscuro hasta el pie */
+.wb-cta { background: #070D26; border-top: 0; position: relative; overflow: hidden; }
+.wb-cta::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(700px circle at 90% 100%, rgba(26,77,255,.35), transparent 62%); }
+.wb-cta > div { position: relative; }
+.wb-cta h2 { color: #fff; }
+.wb-cta p { color: #B7C2E6; }
+.wb-cta h2, .wb-cta h2 .fill-h { color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important; }
+a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color: #0B0C10 !important; border-color: #fff !important; }
+.wb-cta a.cta-ink:hover { background: #E6ECFF !important; }
+
+/* ---------- webs.html: final ordenado (última fila centrada y cierre centrado) ---------- */
+@media (min-width: 1100px) {
+  #demos-grid.wb-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #demos-grid.wb-grid > .wb-card { grid-column: span 2; }
+  #demos-grid.wb-grid > .wb-card:nth-child(3n+1):nth-last-child(2) { grid-column: 2 / span 2; }
+}
+@media (min-width: 700px) and (max-width: 1099px) { #demos-grid.wb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) { #demos-grid.wb-grid { grid-template-columns: minmax(0, 1fr); } }
+.wb-cta { padding: 0 max(clamp(20px, 4.5vw, 96px), calc((100% - 1368px) / 2)) clamp(56px, 6vw, 110px); }
+.wb-cta > div { max-width: none; margin: 0; padding: clamp(36px, 4vw, 64px) clamp(24px, 4vw, 72px); align-items: center; text-align: center; border: 1px solid rgba(255,255,255,.18); border-radius: 24px; background: rgba(255,255,255,.04); }
+.wb-cta h2 { max-width: 24ch; }
+.wb-cta p { max-width: 58ch; }
+.wb-cta .nh-btn, .wb-cta a.btn { align-self: center; }
+.wb-cta > div > div, .wb-cta .wb-cta-btns { justify-content: center; }
+.wb-cta .end-cta-btns { justify-content: center; }

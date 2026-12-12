@@ -115,7 +115,7 @@
 <link rel="preconnect" href="https://chatwoot.neiro.agency" crossorigin>
 <link rel="preload" as="script" href="https://chatwoot.neiro.agency/packs/js/sdk.js">
 <link rel="stylesheet" href="ajustes.css">
-<link rel="stylesheet" href="neiro-rediseno.css?v=20261212q">
+<link rel="stylesheet" href="neiro-rediseno.css?v=20261212y">
 </head>
 <body>
 
@@ -176,10 +176,21 @@
       <div id="rail-guias-claude" class="rail" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 20px 40px; margin: -14px -20px -40px; scroll-padding: 0 20px;"></div>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 14px;">
-      <h3 data-en="Learn AI automations from scratch" style="font-size: 26px; line-height: 1.25; font-weight: 700; color: var(--accent);">Aprende automatizaciones con IA desde cero</h3>
-      <p data-en="Guides in progress..." style="font-size: 20px; font-weight: 500; color: #12131A;">Guías en proceso...</p>
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+        <h3 data-en="Learn AI automations from scratch" style="font-size: 26px; line-height: 1.25; font-weight: 700; color: var(--accent);">Aprende automatizaciones con IA desde cero</h3>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button class="arrow" data-rail-left="rail-guias-cero" style="width: 40px; height: 40px; border: 1px solid #DDE0E7; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#12131A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;" aria-hidden="true"><path d="m14.5 5-7 7 7 7"></path></svg>
+          </button>
+          <button class="arrow" data-rail-right="rail-guias-cero" style="width: 40px; height: 40px; border: 1px solid #DDE0E7; border-radius: 50%; background: #ffffff; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#12131A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width: 17px; height: 17px;" aria-hidden="true"><path d="m9.5 5 7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div id="rail-guias-cero" class="rail" style="display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 20px 40px; margin: -14px -20px -40px; scroll-padding: 0 20px;"></div>
     </div>
+
 
     <div id="guias-form" class="pop" hidden style="background: #ffffff; border: 1px solid #E8EAEF; border-radius: 18px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 22px;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
@@ -291,7 +302,7 @@
   <svg viewBox="0 0 24 24" fill="#ffffff" style="width: 30px; height: 30px;" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.86.5 3.6 1.38 5.1L2 22l5.05-1.35A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Zm5.2 14.2c-.22.62-1.28 1.18-1.77 1.24-.46.06-1.02.08-1.65-.1-.38-.11-.86-.27-1.48-.53-2.6-1.12-4.3-3.74-4.43-3.92-.13-.18-1.06-1.41-1.06-2.69 0-1.28.67-1.9.9-2.16.24-.26.52-.32.7-.32h.5c.16 0 .37-.03.58.44.22.5.74 1.74.8 1.86.06.13.1.28.02.46-.08.18-.13.28-.26.43-.13.15-.27.34-.39.46-.13.13-.26.27-.11.53.15.26.67 1.1 1.44 1.78.99.88 1.83 1.16 2.09 1.29.26.13.41.11.56-.07.15-.18.65-.75.82-1.01.17-.26.34-.22.57-.13.24.08 1.5.71 1.76.84.26.13.43.19.5.3.06.13.06.7-.16 1.32Z"></path></svg>
 </a>
 
-<script src="script.js?v=20261212q"></script>
+<script src="script.js?v=20261212y"></script>
 <script src="neiro-fx.js"></script>
 <script src="neiro-extras.js"></script>
 </body>

@@ -64,7 +64,7 @@
     { id: 'a05', tag: 'cero', title: 'Conceptos base: APIs, webhooks, RAG y agentes', titleEn: 'Core concepts: APIs, webhooks, RAG and agents', desc: 'El vocabulario para entender cómo se conectan las piezas, y qué riesgo trae cada concepto.', descEn: 'The vocabulary to understand how the pieces connect, and the risk each concept brings.' },
     { id: 'a06', tag: 'cero', title: 'Qué se puede automatizar en tu negocio', titleEn: 'What you can automate in your business', desc: 'Un recorrido por las áreas donde la automatización con IA aporta más, con ejemplos y riesgos.', descEn: 'A tour of the areas where AI automation helps most, with examples and risks.' },
     { id: 'a07', tag: 'cero', title: 'Seguridad, privacidad y propiedad de los datos', titleEn: 'Security, privacy and data ownership', desc: 'Qué datos toca una automatización, quién es dueño de qué y qué hacer si algo sale mal.', descEn: 'What data an automation touches, who owns what and what to do if something goes wrong.' },
-    { id: 'a08', tag: 'cero', title: 'Cómo se ejecuta un proyecto de automatización', titleEn: 'How an automation project is run', desc: 'Preguntas para hacerte primero, qué tener listo, cómo saber si funcionó y qué señales de alerta mirar.', descEn: 'Questions to ask yourself first, what to have ready, how to tell it worked and which warning signs to watch.' },
+    { id: 'a08', tag: 'cero', title: 'Cómo se ejecuta un proyecto de automatización: guía para dueños de negocio', titleEn: 'How an automation project is run: a guide for business owners', desc: 'Si vas a encargar una automatización: qué preguntarte primero, qué tener listo, cómo saber si funcionó y qué señales de alerta mirar.', descEn: 'If you are about to commission an automation: what to ask yourself first, what to have ready, how to tell it worked and which warning signs to watch.' },
     { id: 'a09', tag: 'cero', title: 'Glosario de automatización con IA', titleEn: 'AI automation glossary', desc: 'Los términos de la serie explicados en una línea y en orden alfabético.', descEn: 'The series\' terms explained in one line, in alphabetical order.' },
   ];
 
@@ -165,8 +165,8 @@
       desc: { es: 'Tienda en línea para videojuegos: consolas, juegos y accesorios con garantía y envíos a todo el país.', en: 'Online store for video games: consoles, games and accessories with warranty and nationwide shipping.' } }
   ];
   var DEMO_TXT = {
-    es: { tag: 'Demo', soon: 'En proceso', live: 'Disponible', fict: 'Demo con un negocio ficticio.', open: 'Ver demo', shot: 'Captura de la demo' },
-    en: { tag: 'Demo', soon: 'In progress', live: 'Available', fict: 'Demo with a fictional business.', open: 'View demo', shot: 'Screenshot of the demo' }
+    es: { tag: 'Demo', soon: 'En proceso', live: 'Disponible', fict: 'Demo con un negocio ficticio.', open: 'Ver demo', shot: 'Captura de la demo', moreChip: '¿Tu negocio?', moreTitle: 'Tu web, a tu medida', moreDesc: 'Contanos qué hacés y la armamos desde cero, con el estilo y los botones que tu negocio necesita.', moreBtn: 'Contanos qué hacés', moreUrl: 'tu-negocio.com' },
+    en: { tag: 'Demo', soon: 'In progress', live: 'Available', fict: 'Demo with a fictional business.', open: 'View demo', shot: 'Screenshot of the demo', moreChip: 'Your business?', moreTitle: 'Your website, made to measure', moreDesc: 'Tell us what you do and we build it from scratch, with the style and buttons your business needs.', moreBtn: 'Tell us what you do', moreUrl: 'your-business.com' }
   };
 
   var linkedId = null; // guía única que llegó por ?g=
@@ -648,6 +648,20 @@
       }
       card.appendChild(shot); card.appendChild(body); grid.appendChild(card);
     });
+
+    var mc = document.createElement('article'); mc.className = 'wb-card wb-more';
+    var msh = document.createElement('div'); msh.className = 'wb-shot';
+    var mbar = document.createElement('div'); mbar.className = 'wb-bar'; mbar.setAttribute('aria-hidden', 'true');
+    for (var q = 0; q < 3; q++) { mbar.appendChild(document.createElement('i')); }
+    var mu = document.createElement('span'); mu.className = 'wb-url'; mu.textContent = d.moreUrl; mbar.appendChild(mu);
+    msh.appendChild(mbar);
+    var mv = document.createElement('div'); mv.className = 'wb-view wb-more-view'; mv.setAttribute('aria-hidden', 'true'); mv.textContent = '+'; msh.appendChild(mv);
+    var mb = document.createElement('div'); mb.className = 'wb-body';
+    var mchip = document.createElement('span'); mchip.className = 'wb-chip'; mchip.textContent = d.moreChip; mb.appendChild(mchip);
+    var mh = document.createElement('h3'); mh.textContent = d.moreTitle; mb.appendChild(mh);
+    var mp = document.createElement('p'); mp.className = 'wb-desc'; mp.textContent = d.moreDesc; mb.appendChild(mp);
+    var mbtn = document.createElement('a'); mbtn.className = 'sv-btn cta-orange'; mbtn.href = 'contacto.html?interes=web'; mbtn.textContent = d.moreBtn; mb.appendChild(mbtn);
+    mc.appendChild(msh); mc.appendChild(mb); grid.appendChild(mc);
   }
 
   function applyLang(newLang) {

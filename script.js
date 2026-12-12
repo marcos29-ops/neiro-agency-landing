@@ -926,6 +926,42 @@
     if (typeof ResizeObserver === 'function') { new ResizeObserver(setHh).observe(hd); }
   })();
 
+  // Botón discreto "Ver demos en 3D": aparece cuando ya se bajó mucho y sube suave hasta el selector 2D/3D.
+  (function () {
+    var fab = document.getElementById('wb-3d-fab');
+    var pills = document.querySelector('.wb-pills');
+    var tab3d = document.getElementById('tab-3d');
+    if (!fab || !pills || !tab3d) { return; }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function check() {
+      var pastPills = pills.getBoundingClientRect().bottom < 0;
+      var farDown = window.pageYOffset > window.innerHeight * 1.6;
+      var on = pastPills && farDown;
+      fab.classList.toggle('is-on', on);
+      fab.setAttribute('aria-hidden', on ? 'false' : 'true');
+      fab.tabIndex = on ? 0 : -1;
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+    function glideTo(y, done) {
+      if (reduce) { window.scrollTo(0, y); done(); return; }
+      var start = window.pageYOffset, dist = y - start, dur = Math.min(1600, Math.max(700, Math.abs(dist) * 0.35)), t0 = null;
+      function step(t) {
+        if (t0 === null) { t0 = t; }
+        var p = Math.min(1, (t - t0) / dur), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        window.scrollTo(0, start + dist * e);
+        if (p < 1) { window.requestAnimationFrame(step); } else { done(); }
+      }
+      window.requestAnimationFrame(step);
+    }
+    fab.addEventListener('click', function () {
+      var header = document.getElementById('site-header');
+      var y = pills.getBoundingClientRect().top + window.pageYOffset - (header ? header.offsetHeight : 0) - 28;
+      glideTo(y, function () { tab3d.click(); });
+    });
+  })();
+
   renderGuias();
   renderDemos();
 })();

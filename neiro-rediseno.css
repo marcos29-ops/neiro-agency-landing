@@ -522,3 +522,48 @@ a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color
 .wb-top .wb-hero { height: 100%; min-height: 0 !important; }
 .wb-top .wb-strip { flex: 1 1 0; min-height: 0; max-height: none; }
 @media (max-width: 900px) { .wb-top { height: max(calc(100svh - var(--hh, 93px)), 620px); min-height: 0 !important; } }
+
+/* ---------- Webs: botón flotante "Ver demos en 3D" y menú ---------- */
+.wb-3d-fab { position: fixed; left: 50%; bottom: 22px; z-index: 40; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; background: #070D26; color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 10px 18px; font: 600 13.5px 'Space Grotesk', system-ui, sans-serif; letter-spacing: .01em; box-shadow: 0 12px 28px -12px rgba(7,13,38,.7); transition: opacity .35s ease, transform .35s ease, background .2s ease; cursor: pointer; }
+.wb-3d-fab.is-on { opacity: .94; transform: translate(-50%, 0); pointer-events: auto; }
+.wb-3d-fab:hover { background: #1A4DFF; opacity: 1; }
+.wb-3d-fab:focus-visible { outline: 3px solid #9DB4FF; outline-offset: 3px; }
+@media (min-width: 701px) { .wb-nav-call { display: none !important; } }
+@media (max-width: 700px) { body:has(.wb-top) .header-links a[href^="webs"] { display: none !important; } }
+
+/* ---------- Celular: todo más compacto y el inicio centrado ---------- */
+@media (max-width: 700px) {
+  .nh-sticky { padding-top: 14px; padding-bottom: 30px; }
+  .nh-inner { gap: 26px; }
+  .nh-copy { align-items: center; text-align: center; gap: 16px; }
+  .nh-copy h1 { font-size: clamp(27px, 8vw, 33px); line-height: 1.06; text-wrap: balance; }
+  .nh-copy p { font-size: 15px; line-height: 1.55; }
+  .nh-copy .nh-actions, .nh-copy > div { justify-content: center; }
+  .nh-clock { display: none; }
+  .nh-stage { grid-template-columns: minmax(0, 252px); justify-content: center; margin: 4px auto 0; gap: 10px; }
+  .nh-phone .nh-chat { min-height: 300px; }
+  .nh-phone { border-width: 7px; border-radius: 34px; }
+  .nh-chips { justify-content: center; }
+  .how-in, .calc-in { padding-top: 34px !important; padding-bottom: 34px !important; gap: 24px !important; }
+  .flow-node { padding: 14px 18px !important; gap: 6px !important; }
+  .flow-node p { font-size: 13.5px !important; }
+  .flow-link { height: 22px !important; }
+  .calc-box { padding: 16px !important; gap: 16px !important; }
+  .calc-steps { padding-top: 10px !important; gap: 10px !important; }
+  .calc-steps .cs { padding: 12px 14px !important; }
+  .stack-grid { gap: 12px !important; }
+  .stack-grid > .reveal { padding: 18px !important; gap: 10px !important; }
+  .stack-grid > .reveal > div:first-child { width: 52px !important; height: 52px !important; }
+  div[style*="padding: clamp(60px, 7vw, 96px)"], div[style*="padding: clamp(56px, 7vw, 96px)"] { padding-top: 38px !important; padding-bottom: 38px !important; }
+}
+/* Webs: en el celular la portada llena la pantalla visible aunque las barras del navegador se oculten */
+@media (max-width: 900px) { .wb-top { height: max(calc(100lvh - var(--hh, 93px)), 620px); } }
+@media (max-width: 700px) {
+  .nh-phone .nh-chat { min-height: 0; gap: 8px; padding: 12px 12px 14px; }
+  .nh-m span { font-size: 11.5px; line-height: 1.4; padding: 7px 10px; }
+  .nh-m i { font-size: 9px; margin-top: 2px; }
+  .nh-phone .nh-bar { padding: 24px 12px 8px; gap: 8px; }
+  .nh-phone .nh-bar * { font-size: 11px; }
+  .nh-chip { font-size: 11.5px; padding: 7px 11px; }
+}
+@media (max-width: 700px) { .nh-cta { justify-content: center; gap: 14px 20px; flex-wrap: wrap; } .nh-btn { padding: 13px 22px; font-size: 15px; } }

@@ -577,3 +577,13 @@ a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color
   .sec-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
   .wb-3d-fab { bottom: 14px; }
 }
+
+/* iPhone: el contenido se extiende bajo la barra de Safari (viewport-fit=cover); el menú y el pie respetan las zonas seguras */
+#site-header { padding-top: env(safe-area-inset-top, 0px); }
+@supports (padding: max(0px)) { .sec-footer { padding-bottom: max(84px, calc(60px + env(safe-area-inset-bottom, 0px))) !important; } }
+
+/* Cuando el pie se ve, el body pasa a oscuro (Safari pinta sus barras con ese color). Todas las secciones llevan fondo propio. */
+html.bars-dark body { background: #05060A; }
+.pre-footer, .header-spacer, .wb-top { background: #ffffff; }
+/* iPhone: la portada de webs sobrepasa un poco el borde inferior (las barras de Safari cambian de alto) para que no se asome la sección siguiente */
+@media (max-width: 900px) { .wb-top { height: max(calc(100lvh - var(--hh, 93px) + 64px), 620px); } }

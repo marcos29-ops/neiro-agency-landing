@@ -973,6 +973,20 @@
     });
   })();
 
+  // Barras de Safari en iPhone: toman el color de fondo del body. Cuando el pie ya se ve, el body pasa a oscuro
+  // para que no quede una franja blanca bajo el pie; el resto del tiempo queda blanco.
+  (function () {
+    var foot = document.querySelector('.sec-footer');
+    if (!foot) { return; }
+    var root = document.documentElement;
+    function tint() {
+      root.classList.toggle('bars-dark', foot.getBoundingClientRect().top < window.innerHeight * 0.85);
+    }
+    window.addEventListener('scroll', tint, { passive: true });
+    window.addEventListener('resize', tint);
+    tint();
+  })();
+
   renderGuias();
   renderDemos();
 })();

@@ -427,3 +427,6 @@ a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color
 .wb-cta { position: relative; overflow: hidden; }
 .wb-cta::before { display: block !important; content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(700px circle at 90% 100%, rgba(26,77,255,.3), transparent 62%), linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 76px 76px, linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px) 0 0 / 76px 76px; }
 .wb-cta > div { position: relative; }
+
+/* Filas de guías: desvanecido en los bordes */
+.rail { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 72px)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--fl, 0px), #000 calc(100% - var(--fr, 72px)), transparent 100%); }

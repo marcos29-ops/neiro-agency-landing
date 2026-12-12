@@ -882,6 +882,19 @@
     if (interes === 'web') { cMsg.value = 'Me interesa una página web para mi negocio. Mi negocio se dedica a: '; }
   }
 
+  // Desvanecido en los bordes de las filas de guías: avisa que hay más tarjetas y se quita al llegar al borde.
+  document.querySelectorAll('.rail').forEach(function (rail) {
+    function fade() {
+      var max = rail.scrollWidth - rail.clientWidth;
+      rail.style.setProperty('--fl', rail.scrollLeft > 4 ? '56px' : '0px');
+      rail.style.setProperty('--fr', rail.scrollLeft < max - 4 ? '72px' : '0px');
+    }
+    rail.addEventListener('scroll', fade, { passive: true });
+    window.addEventListener('resize', fade);
+    if (typeof ResizeObserver === 'function') { new ResizeObserver(fade).observe(rail); }
+    fade();
+  });
+
   renderGuias();
   renderDemos();
 })();

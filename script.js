@@ -947,15 +947,24 @@
     window.addEventListener('resize', check);
     check();
     function glideTo(y, done) {
-      if (reduce) { window.scrollTo(0, y); done(); return; }
-      var start = window.pageYOffset, dist = y - start, dur = Math.min(1600, Math.max(700, Math.abs(dist) * 0.35)), t0 = null;
-      function step(t) {
-        if (t0 === null) { t0 = t; }
-        var p = Math.min(1, (t - t0) / dur), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-        window.scrollTo(0, start + dist * e);
-        if (p < 1) { window.requestAnimationFrame(step); } else { done(); }
-      }
-      window.requestAnimationFrame(step);
+      var root = document.documentElement;
+      var finished = false;
+      function finish() { if (finished) { return; } finished = true; window.removeEventListener('scrollend', onEnd); done(); }
+      function onEnd() { finish(); }
+      // Desplazamiento suave nativo del navegador (va por la GPU, sin animar a mano en JS).
+      if (reduce) { root.style.scrollBehavior = 'auto'; window.scrollTo(0, y); root.style.scrollBehavior = ''; finish(); return; }
+      window.addEventListener('scrollend', onEnd);
+      window.scrollTo({ top: y, behavior: 'smooth' });
+      // Respaldo para navegadores sin "scrollend": esperar a que la posición se quede quieta.
+      var last = -1, still = 0;
+      var iv = window.setInterval(function () {
+        var now = window.pageYOffset;
+        still = (Math.abs(now - last) < 1) ? still + 1 : 0;
+        last = now;
+        if (finished) { window.clearInterval(iv); return; }
+        if (still >= 3 || Math.abs(now - y) < 2) { window.clearInterval(iv); finish(); }
+      }, 120);
+      window.setTimeout(function () { window.clearInterval(iv); finish(); }, 4000);
     }
     fab.addEventListener('click', function () {
       var header = document.getElementById('site-header');

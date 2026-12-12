@@ -649,19 +649,6 @@
       card.appendChild(shot); card.appendChild(body); grid.appendChild(card);
     });
 
-    var mc = document.createElement('article'); mc.className = 'wb-card wb-more';
-    var msh = document.createElement('div'); msh.className = 'wb-shot';
-    var mbar = document.createElement('div'); mbar.className = 'wb-bar'; mbar.setAttribute('aria-hidden', 'true');
-    for (var q = 0; q < 3; q++) { mbar.appendChild(document.createElement('i')); }
-    var mu = document.createElement('span'); mu.className = 'wb-url'; mu.textContent = d.moreUrl; mbar.appendChild(mu);
-    msh.appendChild(mbar);
-    var mv = document.createElement('div'); mv.className = 'wb-view wb-more-view'; mv.setAttribute('aria-hidden', 'true'); mv.textContent = '+'; msh.appendChild(mv);
-    var mb = document.createElement('div'); mb.className = 'wb-body';
-    var mchip = document.createElement('span'); mchip.className = 'wb-chip'; mchip.textContent = d.moreChip; mb.appendChild(mchip);
-    var mh = document.createElement('h3'); mh.textContent = d.moreTitle; mb.appendChild(mh);
-    var mp = document.createElement('p'); mp.className = 'wb-desc'; mp.textContent = d.moreDesc; mb.appendChild(mp);
-    var mbtn = document.createElement('a'); mbtn.className = 'sv-btn cta-orange'; mbtn.href = 'contacto.html?interes=web'; mbtn.textContent = d.moreBtn; mb.appendChild(mbtn);
-    mc.appendChild(msh); mc.appendChild(mb); grid.appendChild(mc);
   }
 
   function applyLang(newLang) {

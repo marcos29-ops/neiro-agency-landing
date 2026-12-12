@@ -457,3 +457,11 @@ a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color
   .wb-copy h1 { font-size: clamp(34px, 4.2vw, 68px); }
 }
 .wb-band::after { height: 2px; background: #12131A; }
+
+/* Webs: portada casi a pantalla completa; se asoma ~150px de la sección siguiente */
+@media (min-width: 901px) {
+  .wb-top { min-height: calc(100svh - 76px - 150px); display: flex; }
+  .wb-top .wb-hero { width: 100%; align-items: center; padding-top: clamp(32px, 4vw, 76px); padding-bottom: clamp(32px, 4vw, 76px); }
+  .wb-stack { min-height: clamp(400px, 38vw, 560px); }
+  .wb-copy h1 { font-size: clamp(34px, 4.7vw, 78px); }
+}

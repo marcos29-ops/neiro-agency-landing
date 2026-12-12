@@ -936,7 +936,9 @@
     function check() {
       var pastPills = pills.getBoundingClientRect().bottom < 0;
       var farDown = window.pageYOffset > window.innerHeight * 1.6;
-      var on = pastPills && farDown;
+      var foot = document.querySelector('.sec-footer');
+      var nearFooter = foot && foot.getBoundingClientRect().top < window.innerHeight + 40;
+      var on = pastPills && farDown && !nearFooter;
       fab.classList.toggle('is-on', on);
       fab.setAttribute('aria-hidden', on ? 'false' : 'true');
       fab.tabIndex = on ? 0 : -1;

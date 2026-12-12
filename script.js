@@ -114,46 +114,46 @@
   var DEMOS = [
     { rubro: { es: 'Escuela de manejo', en: 'Driving school' }, nombre: 'Ruta Clara', estado: 'disponible', url: 'https://ruta-clara-manejo-demo.vercel.app', imagen: 'img/demos/ruta-clara.jpg',
       tipo: { es: 'Escuela de manejo', en: 'Driving school' },
-      desc: { es: 'Que el alumno sepa cuánto paga antes de escribir. Precios a la vista, instructores con nombre y reserva por WhatsApp.', en: 'Let students know what they will pay before they write. Prices upfront, instructors with names and booking on WhatsApp.' } },
+      desc: { es: 'Web para escuelas de manejo: mostrá tus precios y tus instructores desde el primer clic y recibí alumnos que ya saben qué van a pagar.', en: 'Website for driving schools: show your prices and instructors from the first click and get students who already know what they will pay.' } },
     { rubro: { es: 'Estética', en: 'Beauty & aesthetics' }, nombre: 'Lumbre Estética', estado: 'disponible', url: 'https://lumbre-estetica-demo.vercel.app', imagen: 'img/demos/estetica.jpg',
-      tipo: { es: 'Estética facial', en: 'Facial aesthetics' },
-      desc: { es: 'Una carta de tratamientos con precio y duración. Quien llega elige con calma y reserva por WhatsApp.', en: 'A treatment menu with price and duration. Visitors choose calmly and book on WhatsApp.' } },
+      tipo: { es: 'Centro de estética facial', en: 'Facial aesthetics center' },
+      desc: { es: 'Web para centros de estética: una carta de tratamientos con precio y duración que convierte visitas en citas por WhatsApp.', en: 'Website for aesthetics centers: a treatment menu with price and duration that turns visitors into WhatsApp appointments.' } },
     { rubro: { es: 'Salón de belleza', en: 'Hair salon' }, nombre: 'Malva Studio', estado: 'disponible', url: 'https://malva-salon-demo.vercel.app', imagen: 'img/demos/salon.jpg',
       tipo: { es: 'Salón de belleza', en: 'Hair salon' },
-      desc: { es: 'Color, cortes, uñas, cejas y maquillaje en una sola página, con las citas directo por WhatsApp.', en: 'Color, cuts, nails, brows and makeup on a single page, with appointments straight through WhatsApp.' } },
+      desc: { es: 'Web para salones de belleza: todos tus servicios (color, cortes, uñas, cejas y maquillaje) en un solo lugar y las citas directo por WhatsApp.', en: 'Website for hair salons: all your services (color, cuts, nails, brows and makeup) in one place and appointments straight through WhatsApp.' } },
     { rubro: { es: 'Barbería', en: 'Barbershop' }, nombre: 'Casa Filo', estado: 'disponible', url: 'https://casa-filo-barberia-demo.vercel.app', imagen: 'img/demos/barberia.jpg',
       tipo: { es: 'Barbería', en: 'Barbershop' },
-      desc: { es: 'El estilo de la barbería a la vista y la cita reservada por WhatsApp, sin llamadas de por medio.', en: 'The barbershop\'s style on display and the appointment booked on WhatsApp, with no phone calls in between.' } },
+      desc: { es: 'Web para barberías: lucí tu estilo y dejá que tus clientes reserven su cita por WhatsApp, sin llamadas de por medio.', en: 'Website for barbershops: show off your style and let customers book their appointment on WhatsApp, with no phone calls in between.' } },
     { rubro: { es: 'Odontología', en: 'Dentistry' }, nombre: 'Dental Bajo el Roble', estado: 'disponible', url: 'https://bajo-el-roble-odontologia-demo.vercel.app', imagen: 'img/demos/odontologia.jpg',
       tipo: { es: 'Clínica dental', en: 'Dental clinic' },
-      desc: { es: 'Que el paciente decida con confianza. Plan de tratamiento por escrito con precio cerrado, planes anuales y citas por WhatsApp.', en: 'Help patients decide with confidence. A written treatment plan with a fixed price, yearly plans and appointments on WhatsApp.' } },
+      desc: { es: 'Web para clínicas dentales: planes de tratamiento con precio cerrado a la vista, para que el paciente decida con confianza y agende por WhatsApp.', en: 'Website for dental clinics: treatment plans with a fixed price in plain sight, so patients decide with confidence and book on WhatsApp.' } },
     { rubro: { es: 'Clínica o centro médico', en: 'Medical clinic' }, nombre: 'Centro Médico Ceiba', estado: 'disponible', url: 'https://ceiba-clinica-demo.vercel.app', imagen: 'img/demos/clinica.jpg',
-      tipo: { es: 'Clínica multiespecialidad', en: 'Multi-specialty clinic' },
-      desc: { es: 'Especialidades, urgencias, laboratorio e imágenes en un solo lugar, y la cita pedida por WhatsApp.', en: 'Specialties, emergencies, lab and imaging in one place, with the appointment requested on WhatsApp.' } },
+      tipo: { es: 'Clínica o centro médico', en: 'Medical clinic' },
+      desc: { es: 'Web para clínicas y centros médicos: tus especialidades, urgencias y exámenes en un solo lugar, con la cita a un mensaje de WhatsApp.', en: 'Website for clinics and medical centers: your specialties, emergencies and tests in one place, with the appointment one WhatsApp message away.' } },
     { rubro: { es: 'Fisioterapia', en: 'Physiotherapy' }, nombre: 'Andar Fisioterapia', estado: 'disponible', url: 'https://andar-fisioterapia-demo.vercel.app', imagen: 'img/demos/fisioterapia.jpg',
-      tipo: { es: 'Fisioterapia', en: 'Physiotherapy' },
-      desc: { es: 'El paciente marca dónde le duele y ve el tratamiento, las sesiones y el precio antes de pedir su cita.', en: 'Patients point to where it hurts and see the treatment, sessions and price before asking for an appointment.' } },
+      tipo: { es: 'Clínica de fisioterapia', en: 'Physiotherapy clinic' },
+      desc: { es: 'Web para fisioterapeutas: el paciente marca dónde le duele y ve el tratamiento, las sesiones y el precio antes de pedir su cita.', en: 'Website for physiotherapists: patients point to where it hurts and see the treatment, sessions and price before asking for an appointment.' } },
     { rubro: { es: 'Fotografía', en: 'Photography' }, nombre: 'Lente Vivo', estado: 'disponible', url: 'https://lente-vivo-fotografia-demo.vercel.app', imagen: 'img/demos/fotografia.jpg',
       tipo: { es: 'Estudio de fotografía', en: 'Photography studio' },
-      desc: { es: 'Paquetes y galería a la vista para graduaciones, carreras, sesiones y bodas, con contacto directo por WhatsApp.', en: 'Packages and gallery on display for graduations, races, sessions and weddings, with direct contact on WhatsApp.' } },
+      desc: { es: 'Web para fotógrafos: paquetes y galería a la vista para graduaciones, carreras, sesiones y bodas, con contacto directo por WhatsApp.', en: 'Website for photographers: packages and gallery on display for graduations, races, sessions and weddings, with direct contact on WhatsApp.' } },
     { rubro: { es: 'Inmobiliaria', en: 'Real estate' }, nombre: 'Raíz Occidente', estado: 'disponible', url: 'https://raiz-occidente-inmobiliaria-demo.vercel.app', imagen: 'img/demos/inmobiliaria.jpg',
       tipo: { es: 'Inmobiliaria', en: 'Real estate agency' },
-      desc: { es: 'Casas, lotes y fincas por zona en un mapa, con los papeles revisados a la vista y una guía de compra.', en: 'Houses, lots and farms by area on a map, with checked paperwork in plain sight and a buying guide.' } },
-    { rubro: { es: 'Taller mecánico', en: 'Auto repair shop' }, nombre: 'Torque', estado: 'disponible', url: 'https://torque-taller-demo.vercel.app', imagen: 'img/demos/taller.jpg',
+      desc: { es: 'Web para inmobiliarias: propiedades por zona en un mapa, con los papeles revisados a la vista, para vender con más confianza.', en: 'Website for real estate agencies: properties by area on a map, with checked paperwork in plain sight, to sell with more confidence.' } },
+    { rubro: { es: 'Taller mecánico', en: 'Auto repair shop' }, nombre: 'Biela Grecia', estado: 'disponible', url: 'https://biela-grecia-taller-demo.vercel.app', imagen: 'img/demos/taller.jpg',
       tipo: { es: 'Taller mecánico', en: 'Auto repair shop' },
-      desc: { es: 'Más que una web: un panel para el taller con órdenes de trabajo, inventario de repuestos y seguimiento de cada vehículo.', en: 'More than a website: a dashboard for the shop with work orders, parts inventory and tracking of every vehicle.' } },
+      desc: { es: 'Web para talleres mecánicos: tu cliente dice qué luz o ruido le preocupa, ve qué se revisa y cuánto cuesta, y te escribe por WhatsApp.', en: 'Website for auto repair shops: your customer says which light or noise worries them, sees what gets checked and what it costs, and writes to you on WhatsApp.' } },
     { rubro: { es: 'Venta de autos', en: 'Car dealership' }, nombre: 'Cañaveral Motors', estado: 'disponible', url: 'https://canaveral-autos-demo.vercel.app', imagen: 'img/demos/autos.jpg',
       tipo: { es: 'Venta de autos usados', en: 'Used car dealership' },
-      desc: { es: 'Catálogo con filtro por tipo y presupuesto, la ficha con los papeles a la vista y una calculadora de cuota.', en: 'A catalog filtered by type and budget, with paperwork on each listing and an installment calculator.' } },
+      desc: { es: 'Web para venta de autos: catálogo con filtros, papeles a la vista y calculadora de cuota, para que el comprador llegue decidido.', en: 'Website for car dealerships: a filtered catalog, paperwork in plain sight and an installment calculator, so buyers arrive ready to decide.' } },
     { rubro: { es: 'Vidrios para autos', en: 'Auto glass' }, nombre: 'Cristal Ruta', estado: 'disponible', url: 'https://cristal-ruta-vidrios-demo.vercel.app', imagen: 'img/demos/vidrios.jpg',
       tipo: { es: 'Vidrios para autos', en: 'Auto glass' },
-      desc: { es: 'Cotizar el parabrisas o el polarizado en un minuto, con precio estimado al instante y servicio a domicilio.', en: 'Quote a windshield or tint in a minute, with an instant estimated price and at-home service.' } },
+      desc: { es: 'Web para vidrierías de autos: cotización de parabrisas o polarizado en un minuto, con precio estimado al instante y servicio a domicilio.', en: 'Website for auto glass shops: a windshield or tint quote in a minute, with an instant estimated price and at-home service.' } },
     { rubro: { es: 'Ferretería', en: 'Hardware store' }, nombre: 'Ferretería El Cerro Alto', estado: 'disponible', url: 'https://cerro-alto-ferreteria-demo.vercel.app', imagen: 'img/demos/ferreteria.jpg',
       tipo: { es: 'Ferretería', en: 'Hardware store' },
-      desc: { es: 'El volante de ofertas por departamento, la cotización por WhatsApp y la entrega en la obra.', en: 'The offers flyer by department, quotes on WhatsApp and delivery to the job site.' } },
+      desc: { es: 'Web para ferreterías: tus ofertas de la semana y tus departamentos a un clic, con cotización por WhatsApp y entrega en la obra.', en: 'Website for hardware stores: your weekly offers and departments one click away, with quotes on WhatsApp and delivery to the job site.' } },
     { rubro: { es: 'Videojuegos', en: 'Video games' }, nombre: 'Nivel Uno Games', estado: 'disponible', url: 'https://nivel-uno-videojuegos-demo.vercel.app', imagen: 'img/demos/videojuegos.jpg',
       tipo: { es: 'Tienda de videojuegos', en: 'Video game store' },
-      desc: { es: 'Una tienda en línea de consolas, juegos y accesorios, con garantía y envíos a todo el país.', en: 'An online store for consoles, games and accessories, with warranty and nationwide shipping.' } }
+      desc: { es: 'Tienda en línea para videojuegos: consolas, juegos y accesorios con garantía y envíos a todo el país.', en: 'Online store for video games: consoles, games and accessories with warranty and nationwide shipping.' } }
   ];
   var DEMO_TXT = {
     es: { tag: 'Demo', soon: 'En proceso', live: 'Disponible', fict: 'Demo con un negocio ficticio.', open: 'Ver demo', shot: 'Captura de la demo' },
@@ -604,14 +604,22 @@
       var ok = demo.estado === 'disponible' && /^https:\/\//.test(demo.url || '');
       var card = document.createElement('article'); card.className = 'wb-card';
       var shot = document.createElement('div'); shot.className = 'wb-shot';
+      var bar = document.createElement('div'); bar.className = 'wb-bar'; bar.setAttribute('aria-hidden', 'true');
+      for (var k = 0; k < 3; k++) { bar.appendChild(document.createElement('i')); }
+      var host = '';
+      if (ok) { try { host = new URL(demo.url).hostname; } catch (e) { host = ''; } }
+      var urlEl = document.createElement('span'); urlEl.className = 'wb-url'; urlEl.textContent = host; bar.appendChild(urlEl);
+      var tag = document.createElement('span'); tag.className = 'wb-tag'; tag.textContent = d.tag; bar.appendChild(tag);
+      shot.appendChild(bar);
+      var view = document.createElement('div'); view.className = 'wb-view';
       if (ok && demo.imagen) {
-        var img = document.createElement('img'); img.src = demo.imagen; img.alt = d.shot + (demo.nombre ? ': ' + demo.nombre : ''); img.width = 1000; img.height = 625; img.loading = 'lazy'; shot.appendChild(img);
+        var img = document.createElement('img'); img.src = demo.imagen; img.alt = d.shot + (demo.nombre ? ': ' + demo.nombre : ''); img.width = 1000; img.height = 625; img.loading = 'lazy'; view.appendChild(img);
       } else {
         var ph = document.createElement('div'); ph.className = 'wb-ph'; ph.setAttribute('aria-hidden', 'true');
         ph.appendChild(document.createElement('i')); ph.appendChild(document.createElement('i')); ph.appendChild(document.createElement('i'));
-        shot.appendChild(ph);
+        view.appendChild(ph);
       }
-      var tag = document.createElement('span'); tag.className = 'wb-tag'; tag.textContent = d.tag; shot.appendChild(tag);
+      shot.appendChild(view);
       var body = document.createElement('div'); body.className = 'wb-body';
       if (ok && demo.tipo) { var chip = document.createElement('span'); chip.className = 'wb-chip'; chip.textContent = demo.tipo[lang]; body.appendChild(chip); }
       var h = document.createElement('h3'); h.textContent = (ok && demo.nombre) ? demo.nombre : demo.rubro[lang]; body.appendChild(h);

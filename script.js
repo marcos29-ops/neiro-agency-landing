@@ -916,6 +916,16 @@
     });
   })();
 
+  // Altura real del menú fijo, para que la portada de webs llene exactamente la pantalla.
+  (function () {
+    var hd = document.getElementById('site-header');
+    if (!hd) { return; }
+    function setHh() { document.documentElement.style.setProperty('--hh', hd.offsetHeight + 'px'); }
+    setHh();
+    window.addEventListener('resize', setHh);
+    if (typeof ResizeObserver === 'function') { new ResizeObserver(setHh).observe(hd); }
+  })();
+
   renderGuias();
   renderDemos();
 })();

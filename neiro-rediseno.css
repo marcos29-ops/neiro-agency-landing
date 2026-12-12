@@ -492,3 +492,18 @@ a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color
 .wb-top .wb-hero { padding-bottom: clamp(200px, 19vw, 330px); }
 .wb-strip { bottom: -150px; }
 @media (max-width: 900px) { .wb-top .wb-hero { padding-bottom: 240px; } .wb-strip { bottom: -90px; } }
+
+/* ---------- Webs: la portada llena exactamente la pantalla; la sección siguiente cambia de color ---------- */
+.wb-top { min-height: calc(100svh - var(--hh, 76px)); display: flex; }
+.wb-top .wb-hero { width: 100%; min-height: 100%; justify-content: flex-start; padding-top: clamp(28px, 5svh, 84px); padding-bottom: clamp(250px, 40svh, 430px); }
+.wb-copy h1 { font-size: clamp(34px, min(5.2vw, 8.4svh), 88px); }
+.wb-strip { bottom: -130px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 20%, #000 58%); mask-image: linear-gradient(to bottom, transparent 0, transparent 20%, #000 58%); }
+@media (max-width: 900px) { .wb-top { min-height: calc(100svh - var(--hh, 93px)); } .wb-top .wb-hero { padding-bottom: clamp(230px, 34svh, 300px); } .wb-strip { bottom: -80px; } }
+.wb-band { background: #E9EFFF; }
+.wb-band::before, .wb-band::after { display: none !important; }
+@media (max-width: 900px) { .wb-strip { bottom: 20px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 40%); mask-image: linear-gradient(to bottom, transparent 0, #000 40%); } .wb-top .wb-hero { padding-bottom: clamp(300px, 40svh, 360px); } }
+
+/* Webs: la tira va justo debajo de los botones (en el flujo), sin tocarlos */
+.wb-top .wb-hero { padding-bottom: 0 !important; }
+.wb-strip { position: relative !important; left: auto !important; right: auto !important; bottom: auto !important; flex: 1 1 0; min-height: 0; width: 112%; align-self: center; margin-top: clamp(40px, 6svh, 72px); margin-bottom: -90px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%) !important; mask-image: linear-gradient(to bottom, transparent 0, #000 24%) !important; }
+.wb-top .wb-hero { min-height: 100%; }

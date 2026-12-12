@@ -437,3 +437,14 @@ a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color
 .wb-band::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(900px circle at 22% 38%, rgba(26,77,255,.10), transparent 62%), linear-gradient(rgba(26,77,255,.055) 1px, transparent 1px) 0 0 / 76px 76px, linear-gradient(90deg, rgba(26,77,255,.055) 1px, transparent 1px) 0 0 / 76px 76px; -webkit-mask-image: radial-gradient(ellipse 90% 90% at 40% 50%, #000 35%, transparent 100%); mask-image: radial-gradient(ellipse 90% 90% at 40% 50%, #000 35%, transparent 100%); }
 .wb-band::after { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(1368px, calc(100% - 2 * clamp(20px, 4.5vw, 96px))); height: 1px; background: linear-gradient(90deg, transparent, #C7D1F0 12%, #C7D1F0 88%, transparent); }
 .wb-band-in { position: relative; z-index: 1; }
+
+/* ---------- Fondos de puntitos (como Visionarius): sin cuadrícula y sin destellos ---------- */
+:root { --dots-l: radial-gradient(circle, rgba(18,19,26,.20) 1.2px, transparent 1.7px); --dots-d: radial-gradient(circle, rgba(255,255,255,.16) 1.2px, transparent 1.7px); }
+.nh-sticky::before, .wb-top::before, .wb-band::before { background: var(--dots-l) 0 0 / 28px 28px !important; -webkit-mask-image: none !important; mask-image: none !important; }
+.wb-gal::before, .wb-cta::before { background: var(--dots-d) 0 0 / 28px 28px !important; -webkit-mask-image: none !important; mask-image: none !important; }
+.wb-gal, .wb-cta { background: #070D26 !important; }
+/* Portadas con cuadrícula y luz que sigue al mouse -> puntitos fijos */
+.hero-sticky { background-image: var(--dots-l) !important; background-size: 28px 28px !important; background-position: 0 0 !important; }
+.hero-sticky::before, .hero-sticky > .hero-glow, .hero-sticky::after { display: none !important; }
+#guias { background-image: var(--dots-l) !important; background-size: 28px 28px !important; }
+.wb-gal h2, .wb-gal h2 .fill-h { color: #fff !important; -webkit-text-fill-color: #fff !important; background: none !important; }

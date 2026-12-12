@@ -895,6 +895,27 @@
     fade();
   });
 
+  // Tira inclinada de demos en la portada de webs (decorativa): dos filas que se deslizan en direcciones opuestas.
+  (function () {
+    var strip = document.getElementById('wb-strip');
+    if (!strip) { return; }
+    var imgs = DEMOS.filter(function (d) { return d.imagen; });
+    var half = Math.ceil(imgs.length / 2);
+    [imgs.slice(0, half), imgs.slice(half)].forEach(function (set, idx) {
+      var row = document.createElement('div'); row.className = 'wb-row r' + (idx + 1);
+      for (var rep = 0; rep < 2; rep++) {
+        set.forEach(function (d) {
+          var m = document.createElement('div'); m.className = 'wb-mini';
+          var bar = document.createElement('div'); bar.className = 'wb-mini-bar';
+          for (var k = 0; k < 3; k++) { bar.appendChild(document.createElement('i')); }
+          var img = document.createElement('img'); img.src = d.imagen; img.alt = ''; img.width = 1000; img.height = 625; img.loading = 'eager'; img.decoding = 'async';
+          m.appendChild(bar); m.appendChild(img); row.appendChild(m);
+        });
+      }
+      strip.appendChild(row);
+    });
+  })();
+
   renderGuias();
   renderDemos();
 })();

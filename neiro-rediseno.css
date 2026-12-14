@@ -583,7 +583,88 @@ a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color
 @supports (padding: max(0px)) { .sec-footer { padding-bottom: max(84px, calc(60px + env(safe-area-inset-bottom, 0px))) !important; } }
 
 /* Cuando el pie se ve, el body pasa a oscuro (Safari pinta sus barras con ese color). Todas las secciones llevan fondo propio. */
-html.bars-dark body { background: #05060A; }
+@media (max-width: 700px) { html.bars-dark body { background: #05060A; } }
 .pre-footer, .header-spacer, .wb-top { background: #ffffff; }
 /* iPhone: la portada de webs sobrepasa un poco el borde inferior (las barras de Safari cambian de alto) para que no se asome la sección siguiente */
 @media (max-width: 900px) { .wb-top { height: max(calc(100lvh - var(--hh, 93px) + 64px), 620px); } }
+
+/* Botones del recorrido de guías con color (el tema los dejaba blancos) */
+.btn#submit-guias, .btn#add-more, .btn#modal-ok, a.btn.lift[href="recursos.html"] { background: #1A4DFF !important; border-color: #1A4DFF !important; color: #fff !important; }
+/* Respuesta elegida en "¿Tenés empresa?" */
+#guias-form input[name="guia-empresa"]:checked + span { background: #1A4DFF !important; border-color: #1A4DFF !important; color: #fff !important; }
+
+/* Celular: todo un punto más pequeño (inicio y páginas interiores); la computadora no cambia */
+@media (max-width: 700px) {
+  #site-header .header-links a.btn { padding: 6px 13px !important; font-size: 12.5px !important; }
+  .nh-sticky { padding-top: 12px; }
+  .nh-inner { gap: 20px; }
+  .nh-copy { gap: 12px; }
+  .nh-copy h1 { font-size: clamp(23px, 6.6vw, 27px); line-height: 1.1; }
+  .nh-copy p { font-size: 13.5px; line-height: 1.5; }
+  .nh-btn { padding: 11px 18px; font-size: 14px; }
+  .nh-link { font-size: 14px; }
+  main h2, section h2 { font-size: 23px !important; line-height: 1.18 !important; }
+  .wa-float { width: 48px !important; height: 48px !important; }
+  .woot-widget-bubble, .woot--bubble-holder .woot-widget-bubble { width: 48px !important; height: 48px !important; }
+}
+
+/* Computadora: menos huecos en "Qué hacemos" */
+@media (min-width: 901px) {
+  .sv-in { padding-top: 48px; padding-bottom: 24px; }
+  .sv-head { margin-bottom: 8px; gap: 8px; }
+  .sv-row { padding: 36px 0; align-items: stretch; }
+  .sv-copy { align-self: center; }
+  .sv-vis { align-self: stretch; display: flex; flex-direction: column; }
+  .sv-vis > :not(.sv-vh) { flex: 1 1 auto; align-content: center; }
+  .sv-vis > .sv-web { display: flex; flex-direction: column; justify-content: center; }
+  .sv-vis > .sv-foot { flex: 0 0 auto; }
+  .sv-vis > table.sv-crm { height: 100%; }
+}
+@media (max-width: 700px) { html body .woot-widget-bubble { transform: scale(.75) !important; transform-origin: bottom left !important; } }
+@media (max-width: 700px) { html body button.chat-preview { transform: scale(.75) !important; transform-origin: bottom left !important; animation: none !important; } }
+
+/* Celular: teléfono de la portada, calculadora, contacto y bloque de guías más compactos */
+@media (max-width: 700px) {
+  .nh-phone .nh-bar { padding: 22px 10px 7px !important; }
+
+  #calculadora h2, #agenda h2 { font-size: 20px !important; }
+  .calc-in { padding-top: 26px !important; padding-bottom: 26px !important; gap: 16px !important; }
+  .calc-box { padding: 13px !important; gap: 11px !important; }
+  .calc-inputs label, .calc-inputs label span, .calc-inputs output { font-size: 12.5px !important; }
+  .calc-steps { gap: 6px !important; }
+  .calc-steps .cs { padding: 8px 12px !important; }
+  .calc-steps .cs b { font-size: 21px !important; line-height: 1.15 !important; }
+  .calc-steps .cs span { font-size: 11.5px !important; }
+  .calc-steps .cs em { font-size: 11px !important; }
+  #calc-cta { padding: 11px 18px !important; font-size: 13.5px !important; }
+
+  #agenda > .reveal { padding: 30px 18px !important; gap: 16px !important; }
+  #agenda > .reveal > div:first-child { gap: 8px !important; }
+  #agenda > .reveal > div:first-child p { font-size: 13px !important; line-height: 1.5 !important; }
+  #agenda .form-card { padding: 16px !important; gap: 11px !important; }
+  #agenda .form-card span { font-size: 12px !important; }
+  #agenda .form-card div { gap: 6px !important; }
+  #agenda .form-card input:not([type=radio]):not([type=checkbox]), #agenda .form-card textarea, #agenda .form-card select { padding-top: 9px !important; padding-bottom: 9px !important; min-height: 0 !important; }
+  #agenda .form-card textarea { height: 76px !important; }
+
+  .pre-footer { padding-bottom: 32px !important; }
+  .pre-footer > div { padding: 18px !important; gap: 14px !important; }
+  .pre-footer h2 { font-size: 19px !important; }
+  .pre-footer p { font-size: 13px !important; line-height: 1.5 !important; }
+  .pre-footer .pill-tag { font-size: 11px !important; padding: 5px 9px !important; }
+  .pre-footer a.btn { padding: 10px 18px !important; font-size: 13.5px !important; }
+}
+/* Celular: teléfono del tamaño de siempre, con el nombre en una línea y un poco más de largo */
+@media (max-width: 700px) {
+  .nh-phone .nh-chat { padding-bottom: 26px; }
+  .nh-phone .nh-bar { position: relative; }
+  .nh-phone .nh-bar div { min-width: 0; }
+  .nh-phone .nh-bar b, .nh-phone .nh-bar small { display: block; white-space: nowrap; }
+  .nh-phone .nh-bar .nh-ej { position: absolute; right: 12px; bottom: 9px; margin: 0; }
+}
+/* Celular: tarjetas de guías más angostas, una completa a la vez y desvanecido corto en los lados */
+@media (max-width: 700px) {
+  .rail { gap: 12px !important; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%) !important; mask-image: linear-gradient(to right, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%) !important; }
+  .rail > .guide-card { flex: 0 0 min(258px, calc(100% - 64px)) !important; scroll-snap-align: center !important; }
+  .rail > .guide-card > div:first-child { min-height: 148px !important; padding: 18px !important; gap: 12px !important; }
+}

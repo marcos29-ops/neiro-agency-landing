@@ -519,16 +519,21 @@
   var addMore = document.getElementById('add-more');
   if (addMore) { addMore.addEventListener('click', function () { scrollToEl(document.getElementById('guias')); }); }
 
+  // Cada flecha avanza una tarjeta exacta (su ancho más la separación).
+  function railStep(rail) {
+    var card = rail.firstElementChild;
+    return card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(rail).columnGap) || 20) : 340;
+  }
   document.querySelectorAll('[data-rail-left]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var rail = document.getElementById(btn.getAttribute('data-rail-left'));
-      if (rail) { rail.scrollBy({ left: -340, behavior: 'smooth' }); }
+      if (rail) { rail.scrollBy({ left: -railStep(rail), behavior: 'smooth' }); }
     });
   });
   document.querySelectorAll('[data-rail-right]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var rail = document.getElementById(btn.getAttribute('data-rail-right'));
-      if (rail) { rail.scrollBy({ left: 340, behavior: 'smooth' }); }
+      if (rail) { rail.scrollBy({ left: railStep(rail), behavior: 'smooth' }); }
     });
   });
 

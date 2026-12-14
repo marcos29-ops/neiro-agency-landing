@@ -668,3 +668,6 @@ a.cta-ink.wb-ink-on-dark, .wb-cta a.cta-ink { background: #fff !important; color
   .rail > .guide-card { flex: 0 0 min(258px, calc(100% - 64px)) !important; scroll-snap-align: center !important; }
   .rail > .guide-card > div:first-child { min-height: 148px !important; padding: 18px !important; gap: 12px !important; }
 }
+
+/* 16 demos: la tarjeta que queda sola en la última fila va centrada */
+@media (min-width: 1100px) { #demos-grid.wb-grid > .wb-card:nth-child(3n+1):last-child { grid-column: 3 / span 2; } }

@@ -343,6 +343,8 @@ body { background: #ffffff; }
 .wb-view { aspect-ratio: 16 / 10; overflow: hidden; background: #EEF1F8; }
 .wb-view img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .6s cubic-bezier(.22,.68,.3,1); }
 .wb-card:hover .wb-view img { transform: scale(1.03); }
+.wb-view video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .6s cubic-bezier(.22,.68,.3,1); }
+.wb-card:hover .wb-view video { transform: scale(1.03); }
 .wb-view .wb-ph { padding-top: 28px; }
 .wb-body { padding: clamp(18px, 1.5vw, 26px); gap: 10px; }
 .wb-body .sv-btn { position: static; align-self: stretch; justify-content: center; margin-top: auto; background: #0E8A43; border: 1.5px solid #0E8A43; color: #fff !important; font-size: clamp(15px, 1.1vw, 17px); padding: 13px 20px; box-shadow: 0 14px 26px -14px rgba(14,138,67,.9); }

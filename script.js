@@ -126,52 +126,52 @@
   // Webs de ejemplo (webs.html). Cuando una demo esté publicada: estado "disponible", su url (https) y su imagen (captura).
   // Mientras tanto la tarjeta dice "En proceso" y no enlaza a nada.
   var DEMOS = [
-    { rubro: { es: 'Escuela de manejo', en: 'Driving school' }, nombre: 'Ruta Clara', estado: 'disponible', url: 'https://ruta-clara-demo.vercel.app', imagen: 'img/demos/ruta-clara.jpg?v=20261214b',
+    { rubro: { es: 'Escuela de manejo', en: 'Driving school' }, nombre: 'Ruta Clara', estado: 'disponible', url: 'https://ruta-clara-demo.vercel.app', imagen: 'img/demos/ruta-clara.jpg?v=20261218a', video: 'img/demos/video/ruta-clara.mp4',
       tipo: { es: 'Escuela de manejo', en: 'Driving school' },
       desc: { es: 'Web para escuelas de manejo: mostrá tus precios y tus instructores desde el primer clic y recibí alumnos que ya saben qué van a pagar.', en: 'Website for driving schools: show your prices and instructors from the first click and get students who already know what they will pay.' } },
-    { rubro: { es: 'Estética', en: 'Beauty & aesthetics' }, nombre: 'Lumbre Estética', estado: 'disponible', url: 'https://lumbre-estetica-demo.vercel.app', imagen: 'img/demos/estetica.jpg?v=20261214b',
+    { rubro: { es: 'Estética', en: 'Beauty & aesthetics' }, nombre: 'Lumbre Estética', estado: 'disponible', url: 'https://lumbre-estetica-demo.vercel.app', imagen: 'img/demos/estetica.jpg?v=20261218a', video: 'img/demos/video/estetica.mp4',
       tipo: { es: 'Centro de estética facial', en: 'Facial aesthetics center' },
       desc: { es: 'Web para centros de estética: una carta de tratamientos con precio y duración que convierte visitas en citas por WhatsApp.', en: 'Website for aesthetics centers: a treatment menu with price and duration that turns visitors into WhatsApp appointments.' } },
-    { rubro: { es: 'Salón de belleza', en: 'Hair salon' }, nombre: 'Malva Studio', estado: 'disponible', url: 'https://malva-salon-demo.vercel.app', imagen: 'img/demos/salon.jpg?v=20261214b',
+    { rubro: { es: 'Salón de belleza', en: 'Hair salon' }, nombre: 'Malva Studio', estado: 'disponible', url: 'https://malva-salon-demo.vercel.app', imagen: 'img/demos/salon.jpg?v=20261218a', video: 'img/demos/video/salon.mp4',
       tipo: { es: 'Salón de belleza', en: 'Hair salon' },
       desc: { es: 'Web para salones de belleza: todos tus servicios (color, cortes, uñas, cejas y maquillaje) en un solo lugar y las citas directo por WhatsApp.', en: 'Website for hair salons: all your services (color, cuts, nails, brows and makeup) in one place and appointments straight through WhatsApp.' } },
-    { rubro: { es: 'Barbería', en: 'Barbershop' }, nombre: 'Casa Filo', estado: 'disponible', url: 'https://casafilo.vercel.app', imagen: 'img/demos/barberia.jpg?v=20261214b',
+    { rubro: { es: 'Barbería', en: 'Barbershop' }, nombre: 'Casa Filo', estado: 'disponible', url: 'https://casafilo.vercel.app', imagen: 'img/demos/barberia.jpg?v=20261218a', video: 'img/demos/video/barberia.mp4',
       tipo: { es: 'Barbería', en: 'Barbershop' },
       desc: { es: 'Web para barberías: lucí tu estilo y dejá que tus clientes reserven su cita por WhatsApp, sin llamadas de por medio.', en: 'Website for barbershops: show off your style and let customers book their appointment on WhatsApp, with no phone calls in between.' } },
-    { rubro: { es: 'Gimnasio', en: 'Gym' }, nombre: 'Contrapeso', estado: 'disponible', url: 'https://contrapeso-gym.vercel.app', imagen: 'img/demos/gimnasio.jpg?v=20261214b',
+    { rubro: { es: 'Gimnasio', en: 'Gym' }, nombre: 'Contrapeso', estado: 'disponible', url: 'https://contrapeso-gym.vercel.app', imagen: 'img/demos/gimnasio.jpg?v=20261218a', video: 'img/demos/video/gimnasio.mp4',
       tipo: { es: 'Gimnasio', en: 'Gym' },
       desc: { es: 'Web para gimnasios: planes con precio, horarios y día de prueba por WhatsApp, para que la gente llegue sabiendo cuánto cuesta y a qué hora ir.', en: 'Website for gyms: priced plans, opening hours and a trial day through WhatsApp, so people arrive knowing what it costs and when to come.' } },
-    { rubro: { es: 'Box de entrenamiento', en: 'Functional training box' }, nombre: 'Magnesio Box', estado: 'disponible', url: 'https://magnesio-box.vercel.app', imagen: 'img/demos/magnesio.jpg?v=20261214b',
+    { rubro: { es: 'Box de entrenamiento', en: 'Functional training box' }, nombre: 'Magnesio Box', estado: 'disponible', url: 'https://magnesio-box.vercel.app', imagen: 'img/demos/magnesio.jpg?v=20261218a', video: 'img/demos/video/magnesio.mp4',
       tipo: { es: 'Box de entrenamiento funcional', en: 'Functional training box' },
       desc: { es: 'Web para boxes de entrenamiento: horarios, precios en colones y clase gratis para que la gente nueva se anime a llegar.', en: 'Website for training boxes: schedule, prices and a free class so newcomers feel like showing up.' } },
-    { rubro: { es: 'Odontología', en: 'Dentistry' }, nombre: 'Dental Bajo el Roble', estado: 'disponible', url: 'https://bajo-el-roble-odontologia-demo.vercel.app', imagen: 'img/demos/odontologia.jpg?v=20261214b',
+    { rubro: { es: 'Odontología', en: 'Dentistry' }, nombre: 'Dental Bajo el Roble', estado: 'disponible', url: 'https://bajo-el-roble-odontologia-demo.vercel.app', imagen: 'img/demos/odontologia.jpg?v=20261218a',
       tipo: { es: 'Clínica dental', en: 'Dental clinic' },
       desc: { es: 'Web para clínicas dentales: planes de tratamiento con precio cerrado a la vista, para que el paciente decida con confianza y agende por WhatsApp.', en: 'Website for dental clinics: treatment plans with a fixed price in plain sight, so patients decide with confidence and book on WhatsApp.' } },
-    { rubro: { es: 'Clínica o centro médico', en: 'Medical clinic' }, nombre: 'Centro Médico Ceiba', estado: 'disponible', url: 'https://clinicaweb-sigma.vercel.app', imagen: 'img/demos/clinica.jpg?v=20261214b',
+    { rubro: { es: 'Clínica o centro médico', en: 'Medical clinic' }, nombre: 'Centro Médico Ceiba', estado: 'disponible', url: 'https://clinicaweb-sigma.vercel.app', imagen: 'img/demos/clinica.jpg?v=20261218a', video: 'img/demos/video/clinica.mp4',
       tipo: { es: 'Clínica o centro médico', en: 'Medical clinic' },
       desc: { es: 'Web para clínicas y centros médicos: tus especialidades, urgencias y exámenes en un solo lugar, con la cita a un mensaje de WhatsApp.', en: 'Website for clinics and medical centers: your specialties, emergencies and tests in one place, with the appointment one WhatsApp message away.' } },
-    { rubro: { es: 'Fisioterapia', en: 'Physiotherapy' }, nombre: 'Andar Fisioterapia', estado: 'disponible', url: 'https://andar-fisioterapia-demo.vercel.app', imagen: 'img/demos/fisioterapia.jpg?v=20261214b',
+    { rubro: { es: 'Fisioterapia', en: 'Physiotherapy' }, nombre: 'Andar Fisioterapia', estado: 'disponible', url: 'https://andar-fisioterapia-demo.vercel.app', imagen: 'img/demos/fisioterapia.jpg?v=20261218a',
       tipo: { es: 'Clínica de fisioterapia', en: 'Physiotherapy clinic' },
       desc: { es: 'Web para fisioterapeutas: el paciente marca dónde le duele y ve el tratamiento, las sesiones y el precio antes de pedir su cita.', en: 'Website for physiotherapists: patients point to where it hurts and see the treatment, sessions and price before asking for an appointment.' } },
-    { rubro: { es: 'Fotografía', en: 'Photography' }, nombre: 'Lente Vivo', estado: 'disponible', url: 'https://lente-vivo-fotografia-demo.vercel.app', imagen: 'img/demos/fotografia.jpg?v=20261214b',
+    { rubro: { es: 'Fotografía', en: 'Photography' }, nombre: 'Lente Vivo', estado: 'disponible', url: 'https://lente-vivo-fotografia-demo.vercel.app', imagen: 'img/demos/fotografia.jpg?v=20261218a', video: 'img/demos/video/fotografia.mp4',
       tipo: { es: 'Estudio de fotografía', en: 'Photography studio' },
       desc: { es: 'Web para fotógrafos: paquetes y galería a la vista para graduaciones, carreras, sesiones y bodas, con contacto directo por WhatsApp.', en: 'Website for photographers: packages and gallery on display for graduations, races, sessions and weddings, with direct contact on WhatsApp.' } },
-    { rubro: { es: 'Inmobiliaria', en: 'Real estate' }, nombre: 'Raíz Occidente', estado: 'disponible', url: 'https://raiz-occidente-inmobiliaria-demo.vercel.app', imagen: 'img/demos/inmobiliaria.jpg?v=20261214b',
+    { rubro: { es: 'Inmobiliaria', en: 'Real estate' }, nombre: 'Raíz Occidente', estado: 'disponible', url: 'https://raiz-occidente-inmobiliaria-demo.vercel.app', imagen: 'img/demos/inmobiliaria.jpg?v=20261218a',
       tipo: { es: 'Inmobiliaria', en: 'Real estate agency' },
       desc: { es: 'Web para inmobiliarias: propiedades por zona en un mapa, con los papeles revisados a la vista, para vender con más confianza.', en: 'Website for real estate agencies: properties by area on a map, with checked paperwork in plain sight, to sell with more confidence.' } },
-    { rubro: { es: 'Taller mecánico', en: 'Auto repair shop' }, nombre: 'Biela Grecia', estado: 'disponible', url: 'https://biela-grecia-taller-demo.vercel.app', imagen: 'img/demos/taller.jpg?v=20261214b',
+    { rubro: { es: 'Taller mecánico', en: 'Auto repair shop' }, nombre: 'Biela Grecia', estado: 'disponible', url: 'https://biela-grecia-taller-demo.vercel.app', imagen: 'img/demos/taller.jpg?v=20261218a', video: 'img/demos/video/taller.mp4',
       tipo: { es: 'Taller mecánico', en: 'Auto repair shop' },
       desc: { es: 'Web para talleres mecánicos: tu cliente dice qué luz o ruido le preocupa, ve qué se revisa y cuánto cuesta, y te escribe por WhatsApp.', en: 'Website for auto repair shops: your customer says which light or noise worries them, sees what gets checked and what it costs, and writes to you on WhatsApp.' } },
-    { rubro: { es: 'Venta de autos', en: 'Car dealership' }, nombre: 'Cañaveral Motors', estado: 'disponible', url: 'https://canaveral-autos-demo.vercel.app', imagen: 'img/demos/autos.jpg?v=20261214b',
+    { rubro: { es: 'Venta de autos', en: 'Car dealership' }, nombre: 'Cañaveral Motors', estado: 'disponible', url: 'https://canaveral-autos-demo.vercel.app', imagen: 'img/demos/autos.jpg?v=20261218a', video: 'img/demos/video/autos.mp4',
       tipo: { es: 'Venta de autos usados', en: 'Used car dealership' },
       desc: { es: 'Web para venta de autos: catálogo con filtros, papeles a la vista y calculadora de cuota, para que el comprador llegue decidido.', en: 'Website for car dealerships: a filtered catalog, paperwork in plain sight and an installment calculator, so buyers arrive ready to decide.' } },
-    { rubro: { es: 'Vidrios para autos', en: 'Auto glass' }, nombre: 'Cristal Ruta', estado: 'disponible', url: 'https://cristal-ruta-vidrios-demo.vercel.app', imagen: 'img/demos/vidrios.jpg?v=20261214b',
+    { rubro: { es: 'Vidrios para autos', en: 'Auto glass' }, nombre: 'Cristal Ruta', estado: 'disponible', url: 'https://cristal-ruta-vidrios-demo.vercel.app', imagen: 'img/demos/vidrios.jpg?v=20261218a', video: 'img/demos/video/vidrios.mp4',
       tipo: { es: 'Vidrios para autos', en: 'Auto glass' },
       desc: { es: 'Web para vidrierías de autos: cotización de parabrisas o polarizado en un minuto, con precio estimado al instante y servicio a domicilio.', en: 'Website for auto glass shops: a windshield or tint quote in a minute, with an instant estimated price and at-home service.' } },
-    { rubro: { es: 'Ferretería', en: 'Hardware store' }, nombre: 'Ferretería El Cerro Alto', estado: 'disponible', url: 'https://cerro-alto-ferreteria-demo.vercel.app', imagen: 'img/demos/ferreteria.jpg?v=20261214b',
+    { rubro: { es: 'Ferretería', en: 'Hardware store' }, nombre: 'Ferretería El Cerro Alto', estado: 'disponible', url: 'https://cerro-alto-ferreteria-demo.vercel.app', imagen: 'img/demos/ferreteria.jpg?v=20261218a', video: 'img/demos/video/ferreteria.mp4',
       tipo: { es: 'Ferretería', en: 'Hardware store' },
       desc: { es: 'Web para ferreterías: tus ofertas de la semana y tus departamentos a un clic, con cotización por WhatsApp y entrega en la obra.', en: 'Website for hardware stores: your weekly offers and departments one click away, with quotes on WhatsApp and delivery to the job site.' } },
-    { rubro: { es: 'Videojuegos', en: 'Video games' }, nombre: 'Nivel Uno Games', estado: 'disponible', url: 'https://nivel-uno-videojuegos-demo.vercel.app', imagen: 'img/demos/videojuegos.jpg?v=20261214b',
+    { rubro: { es: 'Videojuegos', en: 'Video games' }, nombre: 'Nivel Uno Games', estado: 'disponible', url: 'https://nivel-uno-videojuegos-demo.vercel.app', imagen: 'img/demos/videojuegos.jpg?v=20261218a', video: 'img/demos/video/videojuegos.mp4',
       tipo: { es: 'Tienda de videojuegos', en: 'Video game store' },
       desc: { es: 'Web para tiendas de videojuegos: catálogo de consolas y juegos, reserva de estación en la sala y pedidos por WhatsApp.', en: 'Website for video game stores: a catalog of consoles and games, gaming station bookings and orders through WhatsApp.' } }
   ];
@@ -633,6 +633,9 @@
     if (!grid) { return; }
     var d = DEMO_TXT[lang];
     while (grid.firstChild) { grid.removeChild(grid.firstChild); }
+    if (renderDemos.io) { renderDemos.io.disconnect(); }
+    var videos = [];
+    var reduceMv = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     DEMOS.forEach(function (demo) {
       var ok = demo.estado === 'disponible' && /^https:\/\//.test(demo.url || '');
       var card = document.createElement('article'); card.className = 'wb-card';
@@ -645,7 +648,12 @@
       var tag = document.createElement('span'); tag.className = 'wb-tag'; tag.textContent = d.tag; bar.appendChild(tag);
       shot.appendChild(bar);
       var view = document.createElement('div'); view.className = 'wb-view';
-      if (ok && demo.imagen) {
+      if (ok && demo.imagen && demo.video && !reduceMv) {
+        // Vista previa en loop: mudo, liviano, con la captura fija como poster (se ve mientras carga o si no hay video).
+        var vid = document.createElement('video'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'metadata';
+        vid.setAttribute('muted', ''); vid.setAttribute('playsinline', ''); vid.poster = demo.imagen; vid.src = demo.video;
+        vid.setAttribute('aria-label', d.shot + (demo.nombre ? ': ' + demo.nombre : '')); view.appendChild(vid); videos.push(vid);
+      } else if (ok && demo.imagen) {
         var img = document.createElement('img'); img.src = demo.imagen; img.alt = d.shot + (demo.nombre ? ': ' + demo.nombre : ''); img.width = 1000; img.height = 625; img.loading = 'lazy'; view.appendChild(img);
       } else {
         var ph = document.createElement('div'); ph.className = 'wb-ph'; ph.setAttribute('aria-hidden', 'true');
@@ -664,6 +672,15 @@
       }
       card.appendChild(shot); card.appendChild(body); grid.appendChild(card);
     });
+    // Los videos solo corren cuando la tarjeta está a la vista (ahorra batería y datos en celular).
+    if ('IntersectionObserver' in window && videos.length) {
+      renderDemos.io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { var pr = en.target.play(); if (pr && pr.catch) { pr.catch(function () {}); } } else { en.target.pause(); }
+        });
+      }, { threshold: 0.25 });
+      videos.forEach(function (v) { renderDemos.io.observe(v); });
+    }
 
   }
 
